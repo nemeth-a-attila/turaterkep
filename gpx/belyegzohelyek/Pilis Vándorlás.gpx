@@ -2,93 +2,123 @@
 <gpx xmlns="http://www.topografix.com/GPX/1/1" version="1.1" creator="https://mapy.com/">
 	<wpt lat="47.675709" lon="19.018497">
 		<name>Kő-hegy</name>
+	<desc>A Pilisi Zöldút tábláján, a turistaház előtt.</desc>
 	</wpt>
 	<wpt lat="47.723213" lon="18.732768">
 		<name>Dorog</name>
+	<desc>Vasútállomás, a forgalmi iroda bejáratánál.</desc>
 	</wpt>
 	<wpt lat="47.777950" lon="18.744053">
 		<name>Esztergom</name>
+	<desc>A vasútállomással szemben a Nelson Söröző kerítésén.</desc>
 	</wpt>
 	<wpt lat="47.786965" lon="18.771715">
 		<name>Vaskapu</name>
+	<desc>A turistaház melletti ismertető táblán.</desc>
 	</wpt>
 	<wpt lat="47.780326" lon="18.872504">
 		<name>Pilismarót</name>
+	<desc>A Pilisi Parkerdő új épülete előtti útjelző oszlopon.</desc>
 	</wpt>
 	<wpt lat="47.734626" lon="18.843212">
 		<name>Pilisszentlélek</name>
+	<desc>A kolostorromnál egy vadkörtefán.</desc>
 	</wpt>
 	<wpt lat="47.715789" lon="18.866875">
 		<name>Két-bükkfa-nyereg</name>
+	<desc>A parkoló szélén, a sorompó melletti útjelző oszlopon.</desc>
 	</wpt>
 	<wpt lat="47.719515" lon="18.898834">
 		<name>Dobogókő</name>
+	<desc>2099 Pilisszentkereszt-Dobogókő, Téry Ödön út 26. Eötvös Lóránd turistaház bejáratánál, a falon. Nyitvatartás: H–V: 0–24.</desc>
 	</wpt>
 	<wpt lat="47.739887" lon="18.874454">
 		<name>Szakó-nyereg</name>
+	<desc>Az útkereszteződésben lévő útjelző oszlopon.</desc>
 	</wpt>
 	<wpt lat="47.744021" lon="18.901048">
 		<name>Rám-szakadék</name>
+	<desc>A szakadék bejáratánál, a műút mellett az útjelző oszlopon.</desc>
 	</wpt>
 	<wpt lat="47.752280" lon="18.904098">
 		<name>Dömös</name>
+	<desc>A Szentfa-kápolnával szemben lévő ismertető tábla hátoldalán.</desc>
 	</wpt>
 	<wpt lat="47.768315" lon="18.982237">
 		<name>Fűvészkert</name>
+	<desc>A füvészkert bejáratánál egy útjelző oszlopon.</desc>
 	</wpt>
 	<wpt lat="47.720760" lon="18.986051">
 		<name>Pilisszentlászló</name>
+	<desc>2009 Pilisszentlászló, Béke u. 8. Janosikova kocsma bárpultjánál. Elérhetősége csak nyitvatartási időben: H–V: 6–21.</desc>
 	</wpt>
 	<wpt lat="47.723439" lon="18.987618">
 		<name>Pilisszentlászló</name>
+	<desc>2009 Pilisszentlászló, Sikárosi út hrsz. 1168/A Kis Rigó vendéglő kapuján. Nyitvatartástól függetlenül elérhető.</desc>
 	</wpt>
 	<wpt lat="47.646396" lon="19.006018">
 		<name>Pomáz</name>
+	<desc>A szobornál lévő kameratartó oszlopon.</desc>
 	</wpt>
 	<wpt lat="47.626732" lon="18.977108">
 		<name>Kevély-nyereg</name>
+	<desc>Az esőbeálló melletti fán.</desc>
 	</wpt>
 	<wpt lat="47.684438" lon="18.903638">
 		<name>Som-hegyi kulcsosház</name>
+	<desc>A ház egyik melléképületének az oldalán.</desc>
 	</wpt>
 	<wpt lat="47.693258" lon="18.901530">
 		<name>Pilisszentkereszt</name>
+	<desc>2098 Pilisszentkereszt, Szabadság tér 2. Vegyesbolt/diszkont ablakrácsán. Nyitvatartás: H–P: 8–12, 14–18; Szo: 7–12, 14–18; V: 8–12.</desc>
 	</wpt>
 	<wpt lat="47.676669" lon="18.880490">
 		<name>Pilisszántó</name>
+	<desc>A „Mészégetők kútjának” belső oldalán.</desc>
 	</wpt>
 	<wpt lat="47.640467" lon="18.845441">
 		<name>Piliscsaba</name>
+	<desc>A „Kis gulyánál”. A pihenőpark szélén egy fán. A Kossuth utca sarkánál.</desc>
 	</wpt>
 	<wpt lat="47.683151" lon="18.830679">
 		<name>Piliscsév</name>
+	<desc>A pincefalu pihenőjénél, az út szélén a hirdetőtáblán. (A bélyegző új helye miatt a faluba már nem kell bemenni!!)</desc>
 	</wpt>
 	<wpt lat="47.715235" lon="18.849220">
 		<name>Pilis-nyereg</name>
+	<desc>Útjelző táblán.</desc>
 	</wpt>
 	<wpt lat="47.716238" lon="18.782874">
 		<name>Kesztölc</name>
+	<desc>Az Esztergomi utca 91. szám alatti ház előtti beton villanyoszlopon.</desc>
 	</wpt>
 	<wpt lat="47.739458" lon="18.920474">
 		<name>Prédikálószék</name>
+	<desc>A kilátó melletti útjelző táblán.</desc>
 	</wpt>
 	<wpt lat="47.731605" lon="19.057631">
 		<name>Vörös-Kő</name>
+	<desc>Útjelző táblán.</desc>
 	</wpt>
 	<wpt lat="47.688633" lon="18.872717">
 		<name>Boldog Özséb kilátó</name>
+	<desc>A Pilisi Parkerdő ismertető tábláján, a kilátó előtti padoknál.</desc>
 	</wpt>
 	<wpt lat="47.728000" lon="18.820417">
 		<name>Fekete-hegy</name>
+	<desc>A Pilisi Parkerdő ismertető tábláján, a ház előtti padoknál.</desc>
 	</wpt>
 	<wpt lat="47.663033" lon="18.920200">
 		<name>Hosszú-hegy</name>
+	<desc>A gerinc „Szép kilátást” nyújtó tisztásánál egy fára szerelve.</desc>
 	</wpt>
 	<wpt lat="47.624767" lon="18.982067">
 		<name>Nagy-Kevély</name>
+	<desc>A Kevély-nyereg felől érkezve az 1. tisztáson, egy fán.</desc>
 	</wpt>
 	<wpt lat="47.648650" lon="18.835183">
 		<name>Nagy-kopasz</name>
+	<desc>A kilátónál lévő tűzrakóhely mellett egy fán.</desc>
 	</wpt>
 </gpx>
 
