@@ -48,14 +48,16 @@
 		<name>Fűvészkert</name>
 	<desc>A füvészkert bejáratánál egy útjelző oszlopon.</desc>
 	</wpt>
-	<wpt lat="47.720760" lon="18.986051">
-		<name>Pilisszentlászló</name>
-		<desc>2009 Pilisszentlászló, Sikárosi út hrsz. 1168/A Kis Rigó vendéglő kapuján. Nyitvatartástól függetlenül elérhető.</desc>
+ 	<wpt lon="18.985983774000033" lat="47.72079571200004">
+  		<ele>401.53609999999753</ele>
+  		<name>Pilisszentlászló</name>
+  		<desc>Kisrigó vendéglő melletti információs tábla - A Pilis Bike információs tábla faoszlopán. (OKTPH_76_2)</desc>
 	</wpt>
-	<wpt lat="47.723439" lon="18.987618">
-		<name>Pilisszentlászló</name>
-		<desc>2009 Pilisszentlászló, Béke u. 8. Janosikova kocsma bárpultjánál. Elérhetősége csak nyitvatartási időben: H–V: 6–21.</desc>
-	</wpt>
+	<wpt lon="18.988758877000066" lat="47.72328864600007">
+  		<ele>0</ele>
+  		<name>Pilisszentlászló</name>
+  		<desc>Kékvölgy Waldorf Általános Iskola - Az iskola kerítésén, a kaputól jobbra. (OKTPH_76_1)</desc>
+ 	</wpt>	
 	<wpt lat="47.646396" lon="19.006018">
 		<name>Pomáz</name>
 	<desc>A szobornál lévő kameratartó oszlopon.</desc>
