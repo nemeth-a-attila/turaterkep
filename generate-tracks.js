@@ -20,7 +20,7 @@ const mapTracks = {
 
 const stampDir = path.join(ROOT, "belyegzohelyek");
 const stampMovements = [
-    ["3F", "Három forrás útja a Pilisben"], ["PV", "Pilis Vándorlás"],
+    ["KaP", "Kerüld a Pilist"], ["3F", "Három forrás útja a Pilisben"], ["PV", "Pilis Vándorlás"],
     ["PCSP", "Pilisi CsupaPiros"], ["PK", "Pilisi Kilátások"],
     ["VP", "Visegrádi Pirosút"], ["JKVH", "Jó kilátások - Visegrádi-hegység"],
     ["OBB", "Öreg Bakony Bakancsosa"], ["RFE", "Rómer Flóris Emlékút"],

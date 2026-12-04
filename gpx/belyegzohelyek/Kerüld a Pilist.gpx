@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gpx xmlns="http://www.topografix.com/GPX/1/1" version="1.1" creator="https://mapy.com/">
+	<wpt lat="47.715789" lon="18.866875">
+		<name>Két-bükkfa-nyereg</name>
+	<desc>A parkoló szélén, a sorompó melletti útjelző oszlopon.</desc>
+	</wpt>
+	<wpt lat="47.676669" lon="18.880490">
+		<name>Pilisszántó</name>
+	<desc>A „Mészégetők kútjának” belső oldalán.</desc>
+	</wpt>
+	<wpt lat="47.715235" lon="18.849220">
+		<name>Pilis-nyereg</name>
+	<desc>Útjelző táblán.</desc>
+	</wpt>
+	<wpt lon="18.83303604500003" lat="47.70201062800004">
+  		<ele>287.35080000000016</ele>
+  		<name>Klastrompuszta</name>
+  		<desc>Tölgyfa büfé - A büfé kerítéskapuja mellett. (OKTPH_65_2)</desc>
+ 	</wpt>
+	<wpt lon="18.834996131000025" lat="47.70104340700004">
+ 		<ele>312.613400000002</ele>
+  		<name>Klastrompuszta</name>
+  		<desc>A romok alatti nagy fa táblán hány fából faragott szerzetes látható? Pálos kolostor romjai - A romok előtti villanyoszlopon. (OKTPH_65_1).</desc>
+ 	</wpt>
+		<wpt lat="47.693640" lon="18.889154">
+		<name>Klastrom-kút</name>
+		<desc>Melyik évben született a Magyar Turista Egyesület magalakításának gondolata?</desc>
+	</wpt>
+	<wpt lat="47.706424" lon="18.875236">
+		<name>Döme halála</name>
+		<desc>Melyik hónapban történt a végzetes baleset?</desc>
+	</wpt>
+	<wpt lat="47.715304" lon="18.849084">
+		<name>Pilis-nyereg</name>
+		<desc>Kiknek állít emléket a piramis a Pilis-nyeregben?</desc>
+	</wpt>
+	<wpt lat="47.677618" lon="18.879050">
+		<name>Boldogasszony-kápolna</name>
+		<desc>A kápolna melyik tornyán látható kőből készült kereszt?</desc>
+	</wpt>
+
+</gpx>
+

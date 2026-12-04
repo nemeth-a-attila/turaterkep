@@ -13,6 +13,7 @@ const mapTracks = await loadMapTracks();
     const routeLayers = { planned: [], completed: [] };
     const routeFeatures = [];
     const stampDefinitions = [
+        ['KaP', 'Kerüld a Pilist', '#0891b2'],
         ['3F', 'Három forrás útja a Pilisben', '#e67e22'], ['PV', 'Pilis Vándorlás', '#8e44ad'],
         ['PCSP', 'Pilisi CsupaPiros', '#d7191c'], ['PK', 'Pilisi Kilátások', '#f39c12'],
         ['VP', 'Visegrádi Pirosút', '#d7191c'], ['JKVH', 'Jó kilátások - Visegrádi-hegység', '#159947'],
