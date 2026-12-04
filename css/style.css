@@ -70,6 +70,22 @@ body {
 .line-style-panel input[type="range"] { width: 112px; vertical-align: middle; }
 .line-style-panel output { display: inline-block; width: 36px; text-align: right; }
 .line-style-panel button { justify-self: start; padding: 4px 7px; cursor: pointer; }
+.stamp-style-control .line-style-panel { max-height: 55vh; overflow-y: auto; }
+.stamp-marker-wrap { background: transparent; border: 0; }
+.stamp-marker {
+    display: grid;
+    width: 23px;
+    height: 23px;
+    place-items: center;
+    box-sizing: border-box;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--stamp-color);
+    box-shadow: 0 1px 4px #0009;
+    color: #fff;
+    font: 700 16px/1 system-ui, sans-serif;
+    text-shadow: 0 1px 2px #000;
+}
 .screenshot-control button {
     display: block;
     min-width: 68px;

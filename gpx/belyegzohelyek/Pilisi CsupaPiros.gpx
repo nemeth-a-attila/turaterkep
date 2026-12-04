@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gpx xmlns="http://www.topografix.com/GPX/1/1" version="1.1" creator="https://mapy.com/">
+	<wpt lat="47.777950" lon="18.744053">
+		<name>Esztergom</name>
+	</wpt>
+	<wpt lat="47.786965" lon="18.771715">
+		<name>Vaskapu</name>
+	</wpt>
+	<wpt lat="47.780326" lon="18.872504">
+		<name>Pilismarót</name>
+	</wpt>
+	<wpt lat="47.734626" lon="18.843212">
+		<name>Pilisszentlélek</name>
+	</wpt>
+	<wpt lat="47.683151" lon="18.830679">
+		<name>Piliscsev</name>
+	</wpt>
+	<wpt lat="47.715235" lon="18.849220">
+		<name>Pilis-nyereg</name>
+	</wpt>
+</gpx>
+

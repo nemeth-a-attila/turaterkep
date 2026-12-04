@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<gpx version="1.1" creator="heyjoe.hu" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+<wpt lat="46.3495" lon="18.7125">
+    <name>01.Szekszárd</name>
+    <desc>Kéktúra pecsét a vasútállomás peronján.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.2751" lon="18.6355">
+    <name>02.Szálka</name>
+    <desc>A Trófea Söröző külső falán.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.2571" lon="18.5949">
+    <name>03.Mőcsény</name>
+    <desc>Vasútállomásnál a kerítésen.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.2209" lon="18.5308">
+    <name>04.Ófalu</name>
+    <desc>Nyitvatartási időben a bolt-presszóban elérhető a bélyegző, és ezen kívül kapubejárójának a jobb oldalán lévő bélyegzőládában lévő is használható</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.225" lon="18.4705">
+    <name>05.Mecseknádasd</name>
+    <desc>A Schlossberg Söröző bejárata mellett.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.2182" lon="18.3595">
+    <name>06.Pásztor-forrás</name>
+    <desc>A forrás melletti esőbeállóban.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.2256" lon="18.3221">
+    <name>07.Máré-vár</name>
+    <desc>A vár bejárati kapuján.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.2099" lon="18.2451">
+    <name>08.Komló-Mecsekjánosi</name>
+    <desc>A vasút keresztezés NY-i oldalán a beton villanyoszlopon.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.16" lon="18.2164">
+    <name>09.Dóczi-malom</name>
+    <desc>Az épület bejáratánál a falon (újabb neve Cifra-malom)</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.0936" lon="18.2258">
+    <name>10.Pécs Állatkert</name>
+    <desc>A pecsét a pénztárban található.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.0979" lon="18.1773">
+    <name>11.Pécs Mecsekszentkút</name>
+    <desc>A Mecsek Gyöngye apartmanháztól K-re a kerékpár út mellett.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.1112" lon="18.112">
+    <name>12.Petőcpuszta</name>
+    <desc>A harangláb mellett.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.1108" lon="17.9968">
+    <name>13.Bükkösd</name>
+    <desc>A Rákóczi utcai élelmiszerbolt előtetőjének oszlopán.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.1549" lon="17.9173">
+    <name>14.Ibafa</name>
+    <desc>Pipamúzeum bejáratánál.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.2019" lon="17.8543">
+    <name>15.Terecseny</name>
+    <desc>Régi vasútállomásból kialakított Pihenőház kerítésén a NY-i oldalon.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.2273" lon="17.8502">
+    <name>16.Bőszénfa</name>
+    <desc>A Kerékkötő csárda udvari bejáratánál a fal mellett a kerítésen.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.2554" lon="17.7853">
+    <name>17.Ropoly</name>
+    <desc>A tájékoztató tábla mellett a kerítésoszlopon.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.3299" lon="17.7789">
+    <name>18.Kaposvár-Töröcske</name>
+    <desc>Vackor-tanyánál a baloldali első faházon.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.353" lon="17.7948">
+    <name>19.Kaposvár</name>
+    <desc>Vasútállomáson MÁV pecsét vagy amit találsz.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.4081" lon="17.8185">
+    <name>20.Kaposvár - Deseda</name>
+    <desc>Vízisport telepnél az információs táblán.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.4582" lon="17.773">
+    <name>21.Magyaregres</name>
+    <desc>Kocsmában.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.5218" lon="17.7778">
+    <name>22.Somogygeszti</name>
+    <desc>Somogygeszti Nemzeti Dohánybolt és Italbolt  Szabadság utca 25.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.5519" lon="17.8535">
+    <name>23.Ecseny</name>
+    <desc>Hirdetőtábla hátoldalán.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.5424" lon="17.9436">
+    <name>24.Igal</name>
+    <desc>Fürdő bejárattól  É-ra kerítés melletti első villanyoszlopon.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.5905" lon="17.9543">
+    <name>25.Somogyacsa</name>
+    <desc>Bolt mellett a villanyoszlopon.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.5868" lon="18.006">
+    <name>26.Somogydöröcske</name>
+    <desc>A központban a tájékoztató tábla hátoldalán.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.602" lon="18.024">
+    <name>27.Szorosad</name>
+    <desc>Központban a hirdetőtábla hátoldalán.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.6777" lon="17.9764">
+    <name>28.Zics</name>
+    <desc>Villanyoszlopon a kocsmával szemben.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.649" lon="17.9261">
+    <name>29.Andocs</name>
+    <desc>Plébánia bejárati ajtaján.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.73" lon="17.9724">
+    <name>30.Kapoly</name>
+    <desc>Villanyoszlopon a kocsma előtt.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.7393" lon="18.0012">
+    <name>31.Zala</name>
+    <desc>Zichy Mihály Múzeum bejáratánál a kapu mellett.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.7289" lon="18.0295">
+    <name>32.Tab</name>
+    <desc>Nagy Ferenc Galéria előtt a járda szélén lévő hirdetőtáblán.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.7538" lon="18.0953">
+    <name>33.Bábonymegyer</name>
+    <desc>Polgármesteri hivatal bejáratánál a korláton.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.8243" lon="18.0353">
+    <name>34.Ali-rét</name>
+    <desc>Információs tábla hátoldalán.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.9058" lon="18.0524">
+    <name>35.Siófok </name>
+    <desc>Víztorony mellett a tájékoztató tábla hátoldalán.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.2038" lon="17.8613">
+    <name>15.Terecseny</name>
+    <desc>Zrinyi kulcsosház kerítésén</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+</gpx>

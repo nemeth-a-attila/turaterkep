@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<gpx version="1.1" creator="heyjoe.hu" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+<wpt lat="47.327" lon="17.8415">
+    <name>Porva-Csesznek vasútállomás</name>
+    <desc>Vasútállomás épületén lévő térképen az első túrajavaslat hossza, és ideje</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.3088" lon="17.8134">
+    <name>Penics Büfé</name>
+    <desc>Bélyegző a porvai Penics büfében, Fő u. 18/a</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.3037" lon="17.7765">
+    <name>Kettős kereszt</name>
+    <desc>A kettős kereszten szereplő két keresztnév</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.2523" lon="17.7288">
+    <name>Mini ABC</name>
+    <desc>Bélyegző a bakonybéli Mini ABC-ben (ex Hársfa bisztró). Bakonybél, Fő u. 1</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.252" lon="17.7397">
+    <name>Kőkereszt</name>
+    <desc>Falu szélén álló kökereszten szereplő hónap neve</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.2474" lon="17.7688">
+    <name>Országút, P+</name>
+    <desc>Betonoszlopon található igazolókód</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.2424" lon="17.813">
+    <name>Zoltay-forrás</name>
+    <desc>Forrás tábláján található évszám</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.2666" lon="17.8779">
+    <name>Zirc, vasútállomás</name>
+    <desc>OKT bélyegző a vasútállomáson</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.2706" lon="17.8968">
+    <name>Kőkereszt</name>
+    <desc>Falu széli kőkereszten szereplő évszám</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.2792" lon="17.9052">
+    <name>Templom</name>
+    <desc>A templom bejárata feletti évszám</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.3094" lon="17.9024">
+    <name>Rekettyés-patak</name>
+    <desc>Fára festett igazolókód</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.3559" lon="17.8818">
+    <name>Várvölgy vendéglő</name>
+    <desc>Bélyegzés a Várvölgy vendéglőben (ex Bacchus Bisztró)</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.3527" lon="17.8451">
+    <name>Zörög-hegy</name>
+    <desc>Elágazásban fára festett szám</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.3606" lon="17.8224">
+    <name>Vinye</name>
+    <desc>2024. augusztustól: bélyegzős doboz a Bakonyerdő Betyárja tábla oldalán.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.3501" lon="17.8001">
+    <name>Likas-kő</name>
+    <desc>Likas-kő barlangnál fára festett igazolószám</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.3493" lon="17.7638">
+    <name>Italbolt</name>
+    <desc>Bélyegzés a Fenyőfő italboltban</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.3307" lon="17.7506">
+    <name>Szentkereszt</name>
+    <desc>A kereszt hány oldalán van szimbólum?</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.3493" lon="17.7638">
+    <name>Bakonykoppány</name>
+    <desc>Bélyegző az önkormányzat épületével szemben található fakerítésen (a postaláda mögött). Petőfi utca 24.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+</gpx>

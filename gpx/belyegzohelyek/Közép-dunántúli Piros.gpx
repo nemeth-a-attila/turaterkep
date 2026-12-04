@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<gpx version="1.1" creator="heyjoe.hu" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+<wpt lat="47.6876" lon="18.5201">
+    <name>Pusztamarót</name>
+    <desc>OKT bélyegző a pusztamaróti büfé falán, a bejáratnál.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.6889" lon="18.5187">
+    <name>Pusztamarót</name>
+    <desc>OKT bélyegző egy fenyőfán, az öreg temető mellett.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.6441" lon="18.5153">
+    <name>Héreg</name>
+    <desc>KDP tájékoztató tábla oszlopán, dobozban (Fő út 155.)</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.6126" lon="18.5097">
+    <name>Tarján</name>
+    <desc>Fekete Kő vendéglő falán, dobozban (Jókai Mór utca 5.)</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.5745" lon="18.5343">
+    <name>Somlyó</name>
+    <desc>OKT bélyegző a kulcsosház teraszán.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.526" lon="18.6071">
+    <name>Csabdi</name>
+    <desc>A Béke u. 57. előtt, egy villanyoszlopon.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.4975" lon="18.5654">
+    <name>Óbarok</name>
+    <desc>A Szőlőhegy utcai &#34;Óbarok autóbusz-forduló&#34; megállóhely oldalán.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.4815" lon="18.513">
+    <name>Szár</name>
+    <desc>Vértes Natúrpark táblán.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.509" lon="18.374">
+    <name>Vértessomló</name>
+    <desc>Temető végénél, a Vértes Natúrpark táblán, dobozban (Rákóczi utca 97.)</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.7502" lon="18.4843">
+    <name>Lábatlan</name>
+    <desc>Erika cukrászdával szemben, a kis parkban, a Gerecse Natúrpark - Lábatlan információs táblán.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.4899" lon="18.3186">
+    <name>Oroszlány</name>
+    <desc>Czermann Étterem teraszán dobozban (Alkotmány út 10.)</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.3933" lon="18.2586">
+    <name>Pusztavám</name>
+    <desc>Vértes Tábor, Vértes Natúrpark táblán, dobozban.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.3766" lon="18.2141">
+    <name>Mór</name>
+    <desc>Bormúzeum bejáratánál a falon, dobozban (Ezerjó u. 5.)</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.3224" lon="18.1361">
+    <name>Mecsér-telep</name>
+    <desc>Vegyesbolt falán, dobozban (Dorschner utca 12.)</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.3016" lon="18.1174">
+    <name>Kisgyón</name>
+    <desc>Gyöngyvirág kulcsosház kerítésén, OKT bélyegző</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.3006" lon="18.1209">
+    <name>Kisgyón</name>
+    <desc>OKT bélyegző az OKK információs tábla oldalán. </desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.2816" lon="18.083">
+    <name>Hamuház</name>
+    <desc>A Hamuház mellett OKÉK táblán dobozban.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.2795" lon="18.1947">
+    <name>Isztimér</name>
+    <desc>Buszmegálló oldalán, dobozban, a Dreher Sörözőnél (Köztársaság u. 82.)</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.2581" lon="18.0306">
+    <name>Tés</name>
+    <desc>Szabadság tér, autóbusz váróterem mellett, oszlopon.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.2066" lon="17.9206">
+    <name>Eplény</name>
+    <desc>Enikő Panzió, kerítésén, dobozban (Gyöngyvirág utca 1.)</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.1855" lon="17.8137">
+    <name>Hárskút</name>
+    <desc>A Bakony Kincse eszpresszó kerítésén (Kossuth utca 16.).</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.2024" lon="17.7503">
+    <name>Augusztin-tanya</name>
+    <desc>Augusztin-tanya volt kulcsosháztól É-Ny-ra Kb. 100 m esőbeálló oldalán dobozban.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.2292" lon="17.6841">
+    <name>Pápavár-alja</name>
+    <desc>OKT és KDP keresztezésénél fán, dobozban.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.2838" lon="17.71">
+    <name>Gerence-völgy</name>
+    <desc>8301 út és Piros sáv kereszteződésénél, fán dobozban.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.2944" lon="17.7545">
+    <name>Kőris-hegy</name>
+    <desc>A kilátó oszlopán, OKT bélyegző.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.3598" lon="17.822">
+    <name>Vinye</name>
+    <desc>A Vinye.hu büfé kapuján, dobozban.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.3271" lon="17.8415">
+    <name>Porva-Csesznek vá.</name>
+    <desc>Villanyoszlopon, dobozban.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.2678" lon="17.8724">
+    <name>Zirc</name>
+    <desc>A Művelődési ház bejáratánál, dobozban (Alkotmány u. 14.)</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.2492" lon="17.9462">
+    <name>Felsőpere</name>
+    <desc>A buszmegállóban lévő táblán.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.2876" lon="18.1093">
+    <name>Erdei szentély</name>
+    <desc>Az Erdei szentélynél a pihenőhely faoszlopán.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.243" lon="17.9097">
+    <name>Olaszfalu</name>
+    <desc>Olaszfalu, emlékmű buszmegállóban a hirdetőtáblán.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.2673" lon="18.1216">
+    <name>Burok-völgy</name>
+    <desc>A Burok-völgy és a Bükkös-árok találkozásnál, a piros sáv és piros négyzetjelzés csomópontban lévő fán dobozban.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+</gpx>

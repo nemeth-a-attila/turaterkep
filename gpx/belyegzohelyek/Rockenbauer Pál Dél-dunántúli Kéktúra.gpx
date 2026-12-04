@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gpx xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd" creator="Esri" version="1.1">
+ <wpt lon="16.58240038200006" lat="47.13879024000005">
+  <ele>216.45059999999648</ele>
+  <name>Ják</name>
+  <desc>Templom téri parkoló - A parkolóban, az információs tábla oldalán. (DDKPH_04)</desc>
+ </wpt>
+ <wpt lon="16.678537697000024" lat="46.78331344000003">
+  <ele>248.28620000000228</ele>
+  <name>Kustánszeg</name>
+  <desc>Polgármesteri Hivatal - Az önkormányzat és a könyvtár kerítésén. (DDKPH_16)</desc>
+ </wpt>
+ <wpt lon="16.563822638000033" lat="46.97155877600005">
+  <ele>199.7164000000048</ele>
+  <name>Halogy</name>
+  <desc>Kónya kocsma - A kocsma belső udvari teraszának faoszlopán. (DDKPH_08)</desc>
+ </wpt>
+ <wpt lon="17.958819971000025" lat="46.19214864200006">
+  <ele>264.00229999999283</ele>
+  <name>Felsőkövesd</name>
+  <desc>Hirdetőtábla - A harangláb melletti hirdetőtáblán. (DDKPH_36)</desc>
+ </wpt>
+ <wpt lon="16.532467797000038" lat="46.81735954100003">
+  <ele>256.7722000000067</ele>
+  <name>Csöde</name>
+  <desc>Csöde „Iskola” buszmegálló - A buszmegállóban, az információs táblán. (DDKPH_14_B)</desc>
+ </wpt>
+ <wpt lon="16.409893500000067" lat="46.72433710400003">
+  <ele>210.55950000000303</ele>
+  <name>Szentgyörgyvölgy</name>
+  <desc>Tökmag kávézó - A buszmegálló melletti kávézó teraszán. (DDKPH_13)</desc>
+ </wpt>
+ <wpt lon="16.757794368000077" lat="46.61576620300008">
+  <ele>194.74249999999302</ele>
+  <name>Szentpéterfölde</name>
+  <desc>Szentpéterfölde, buszmegálló - A kis téglaépület külső oldalfalán. (DDKPH_19_B)</desc>
+ </wpt>
+ <wpt lon="16.490554236000037" lat="47.324446187000035">
+  <ele>329.3249000000069</ele>
+  <name>Bozsok</name>
+  <desc>Bozsok–Főszeg buszmegálló - A buszmegálló fa épületének oszlopán. (DDKPH_02)</desc>
+ </wpt>
+ <wpt lon="16.758746431000077" lat="46.700962951000065">
+  <ele>201.00740000000224</ele>
+  <name>Zalatárnok</name>
+  <desc>Coop vegyesbolt - Az üzlet melletti hirdetőtábla faoszlopán. (DDKPH_18_2)</desc>
+ </wpt>
+ <wpt lon="18.22600571600003" lat="46.124050286000056">
+  <ele>480.8637000000017</ele>
+  <name>Fehér-kúti kulcsosház</name>
+  <desc>Fehér-kúti kulcsosház - A kulcsosház délnyugati falán, a bejárat mellett. (DDKPH_41)</desc>
+ </wpt>
+ <wpt lon="18.251563616000055" lat="46.136285773000054">
+  <ele>400.57970000000205</ele>
+  <name>Árpádtető</name>
+  <desc>Mecsekerdő Árpádtetői Erdészet - Az épület fedett teraszának jobb oldali oszlopán. (DDKPH_41_B)</desc>
+ </wpt>
+ <wpt lon="18.41105456200006" lat="46.220685236000065">
+  <ele>275.19779999999446</ele>
+  <name>Óbánya</name>
+  <desc>Óbányai kocsma - A bejárat melletti villanyóraszekrény ajtaján. (DDKPH_44)</desc>
+ </wpt>
+ <wpt lon="17.829741402000025" lat="46.28474947800004">
+  <ele>197.04170000000158</ele>
+  <name>Simonfa</name>
+  <desc>Meteor kulcsosház - A kulcsosház utca felőli oldalán, a villanyóraszekrényben. (DDKPH_34)</desc>
+ </wpt>
+ <wpt lon="16.576983460000065" lat="46.845745097000076">
+  <ele>187.24629999999888</ele>
+  <name>Zalalövő</name>
+  <desc>Zalalövő vasútállomás - Az állomás épülete melletti biciklitároló oszlopán. (DDKPH_15_1)</desc>
+ </wpt>
+ <wpt lon="16.67742897100004" lat="46.98980804800004">
+  <ele>236.67859999999928</ele>
+  <name>Szarvaskend</name>
+  <desc>Kofi kocsma - A kocsma bejárata mellett, a külső falon. (DDKPH_07)</desc>
+ </wpt>
+ <wpt lon="17.109299083000053" lat="46.55840901800008">
+  <ele>191.02099999999336</ele>
+  <name>Zalakaros</name>
+  <desc>Zalakarosi kilátó - A kilátó lépcsőjének oldalán. (DDKPH_26)</desc>
+ </wpt>
+ <wpt lon="17.734072126000058" lat="46.27324400200007">
+  <ele>168.24499999999534</ele>
+  <name>Zselickisfalud</name>
+  <desc>Vegyesbolt - A kirakat ablakkeretén. (DDKPH_33_2)</desc>
+ </wpt>
+ <wpt lon="16.526000963000058" lat="46.79069770800004">
+  <ele>210.19250000000466</ele>
+  <name>Pusztaszentpéter</name>
+  <desc>OKK információs tábla - Az információs táblán a pusztaszentpéteri letérőnél. (DD083INF) (DDKPH_14)</desc>
+ </wpt>
+ <wpt lon="16.81036567800004" lat="46.50165191100007">
+  <ele>202.5561000000016</ele>
+  <name>Valkonya</name>
+  <desc>Rockenbauer Pál turistaház - Az épület fedett teraszának faoszlopán. (DDKPH_22)</desc>
+ </wpt>
+ <wpt lon="17.053367027000036" lat="46.59505753500008">
+  <ele>258.6863000000012</ele>
+  <name>Öröm-hegy</name>
+  <desc>Postás kulcsosház - A kulcsosház ablakrácsán. (DDKPH_25)</desc>
+ </wpt>
+ <wpt lon="16.69763498900005" lat="46.77338982900005">
+  <ele>189.61939999999595</ele>
+  <name>Kislengyel</name>
+  <desc>Kislengyel, Becsvölgye buszmegálló - A buszmegálló kis faépületének külső oldalfalán. (DDKPH_17_2)</desc>
+ </wpt>
+ <wpt lon="18.606024929000057" lat="46.28884492200007">
+  <ele>137.1143000000011</ele>
+  <name>Grábóc</name>
+  <desc>Mini ABC - Az üzlet teraszának oszlopán. (DDKPH_49)</desc>
+ </wpt>
+ <wpt lon="16.43432926400004" lat="47.35292650800005">
+  <ele>877.4951000000001</ele>
+  <name>Írott-kő</name>
+  <desc>Írott-kői kilátó - A kilátó alatti esőbeálló bejárattal szembeni faoszlopán. (OKTPH_01_DDKPH_01_2)</desc>
+ </wpt>
+ <wpt lon="16.766686769000046" lat="46.65508173500007">
+  <ele>174.1944999999978</ele>
+  <name>Rádiháza</name>
+  <desc>Rádiháza vasúti megállóhely - A megállóhely melletti, betongyámos fa villanyoszlopon. (DDKPH_19_2)</desc>
+ </wpt>
+ <wpt lon="17.72616980500004" lat="46.30477826300006">
+  <ele>163.16680000000633</ele>
+  <name>Szenna</name>
+  <desc>Vadász presszó - A presszó melletti dohánybolt előtt, a fedett pihenő oszlopán. (DDKPH_32)</desc>
+ </wpt>
+ <wpt lon="16.393293692000043" lat="46.89632186500006">
+  <ele>253.26579999999376</ele>
+  <name>Kondorfa</name>
+  <desc>Italbolt - Az italbolt ajtajának külső oldalán. (DDKPH_10)</desc>
+ </wpt>
+ <wpt lon="18.71254102200004" lat="46.34950208400005">
+  <ele>89.50830000000133</ele>
+  <name>Szekszárd</name>
+  <desc>Szekszárd vasútállomás - A vasútállomás sínek felőli oldalán, a váróterem kijárati ajtaja mellett, a forgalmi iroda falán. (DDKPH_50_AKPH_01)</desc>
+ </wpt>
+ <wpt lon="16.58509969100004" lat="46.84300019700004">
+  <ele>186.63890000000538</ele>
+  <name>Zalalövő</name>
+  <desc>Sündörgő Vendéglő - A vendéglő teraszának faoszlopán, a bejárattól balra. (DDKPH_15_2)</desc>
+ </wpt>
+ <wpt lon="16.341939684000067" lat="46.760700169000074">
+  <ele>217.26179999999295</ele>
+  <name>Magyarszombatfa</name>
+  <desc>Tűzzománc Szomjoltó - A kocsma előtti fedett pad belső oldalán. (DDKPH_12)</desc>
+ </wpt>
+ <wpt lon="17.730794858000024" lat="46.26921732100004">
+  <ele>169.71829999999318</ele>
+  <name>Zselickisfalud</name>
+  <desc>Vándor turistaház - A turistaház melletti „Régi kincsek, új utak” információs tábla oszlopán. (DDKPH_33_1)</desc>
+ </wpt>
+ <wpt lon="17.692678085000068" lat="46.354718253000044">
+  <ele>140.52439999999478</ele>
+  <name>Kaposmérő</name>
+  <desc>OKK információs tábla - Az információs táblán a Rákóczi és a Dadai út sarkán. (DDKPH_31)</desc>
+ </wpt>
+ <wpt lon="18.138062051000077" lat="46.09372360700007">
+  <ele>569.8942999999999</ele>
+  <name>Jakab-hegy</name>
+  <desc>OKK információs tábla - Az információs táblán a pihenőhely mellett, a Zsongor-kői letérőnél. (DD056INF) (DDKPH_39)</desc>
+ </wpt>
+ <wpt lon="16.71603370300005" lat="46.55635006500006">
+  <ele>184.08879999999772</ele>
+  <name>Lasztonya</name>
+  <desc>Községi önkormányzat - Az épület garázsának az ajtaján. (DDKPH_20)</desc>
+ </wpt>
+ <wpt lon="16.61250111100003" lat="47.08670020400007">
+  <ele>0</ele>
+  <name>Egyházasrádóc</name>
+  <desc>Pub söröző és falatozó - A söröző bejárata mellett, a falon. (DDKPH_05_1)</desc>
+ </wpt>
+ <wpt lon="18.07525410900007" lat="46.15282878800008">
+  <ele>175.73570000000473</ele>
+  <name>Abaliget vá.</name>
+  <desc>Abaliget vasútállomás - Az állomásépület tornácán, a váróterem bejárata mellett. (DDKPH_37)</desc>
+ </wpt>
+ <wpt lon="16.916616334000025" lat="46.49910191500004">
+  <ele>213.06600000000617</ele>
+  <name>Homokkomárom</name>
+  <desc>Nyolc Boldogság Katolikus Közösség, ferences kolostor - A kolostor melletti kocsibeálló fa oszlopán. (DDKPH_23)</desc>
+ </wpt>
+ <wpt lon="18.18130553900005" lat="46.12351845000006">
+  <ele>369.2390000000014</ele>
+  <name>Büdös-kúti kulcsosház</name>
+  <desc>Büdös-kúti kulcsosház - A kulcsosház tornácának faoszlopán. (DDKPH_40)</desc>
+ </wpt>
+ <wpt lon="18.48055744100003" lat="46.20311821100006">
+  <ele>283.0769</ele>
+  <name>Apátvarasd</name>
+  <desc>Vadászcsárda - A kertkapu faoszlopán. (DDKPH_45)</desc>
+ </wpt>
+ <wpt lon="17.577124483000034" lat="46.43370306300005">
+  <ele>150.15129999999772</ele>
+  <name>Újvárfalva</name>
+  <desc>OKK útjelző oszlop - A Noszlopy-kúria kerítésén. (DDKPH_30)</desc>
+ </wpt>
+ <wpt lon="16.985020287000054" lat="46.49857088200008">
+  <ele>157.93679999999586</ele>
+  <name>Palin</name>
+  <desc>Rózsa eszpresszó - A presszó kerítésének belső oldalán. (DDKPH_24)</desc>
+ </wpt>
+ <wpt lon="18.11645353600005" lat="46.13671795600004">
+  <ele>212.20630000000529</ele>
+  <name>Abaligeti-barlang</name>
+  <desc>Abaligeti-barlang, barlangpénztár - A pénztár melletti esőbeálló egyik oszlopán. (DDKPH_38)</desc>
+ </wpt>
+ <wpt lon="18.64260620300007" lat="46.21472822700008">
+  <ele>126.21659999999974</ele>
+  <name>Mórágy</name>
+  <desc>Helytörténeti gyűjtemény - Az épület falán, a kerítés mellett. (DDKPH_47_2)</desc>
+ </wpt>
+ <wpt lon="17.256191109000042" lat="46.491105306000065">
+  <ele>0</ele>
+  <name>Nemesvid</name>
+  <desc>Vegyesbolt - Az előtető fa tartóoszlopán, az ajtó mellett. A kapu nincs kulcsra zárva (csak a reteszt kell elhúzni), ezért nyitvatartási időn kívül is be lehet menni bélyegezni. (DDKPH_28)</desc>
+ </wpt>
+ <wpt lon="18.600305095000067" lat="46.22228533500004">
+  <ele>144.45840000000317</ele>
+  <name>Bátaapáti</name>
+  <desc>Általános iskola és óvoda - Az épület előtti információs táblán. (DDKPH_46)</desc>
+ </wpt>
+ <wpt lon="18.627375522000023" lat="46.23601985700003">
+  <ele>128.43769999999495</ele>
+  <name>Mórágy</name>
+  <desc>Mórágy vmh. - Egy villanyoszlopon. (DDKPH_47_1)</desc>
+ </wpt>
+ <wpt lon="16.771259186000066" lat="46.65408104000005">
+  <ele>181.73609999999462</ele>
+  <name>Rádiháza</name>
+  <desc>Csikós csárda és kisbolt - Az épület utca felőli, homlokzati falán. (DDKPH_19_1)</desc>
+ </wpt>
+ <wpt lon="16.43378747400004" lat="47.35279670800003">
+  <ele>880.4480999999942</ele>
+  <name>Írott-kő</name>
+  <desc>Írott-kői kilátó - A kilátó bejárata melletti információs tábla oszlopán. (OKTPH_01_DDKPH_01_1)</desc>
+ </wpt>
+ <wpt lon="16.618946331000075" lat="47.08996028700005">
+  <ele>200.66359999999986</ele>
+  <name>Egyházasrádóc</name>
+  <desc>OKK információs tábla - Egyházasrádóc vasútállomáson az OKK információs táblán (DDKPH_05_2)</desc>
+ </wpt>
+ <wpt lon="16.679388247000077" lat="47.043471261000036">
+  <ele>182.65579999999318</ele>
+  <name>Molnaszecsőd</name>
+  <desc>Árvíz presszó - A presszó teraszának faoszlopán. (DDKPH_06)</desc>
+ </wpt>
+ <wpt lon="16.49712995300007" lat="46.93808445500008">
+  <ele>228.12829999999667</ele>
+  <name>Ivánc</name>
+  <desc>Anita presszó - A presszó teraszának faoszlopán. (DDKPH_09)</desc>
+ </wpt>
+ <wpt lon="16.697158632000026" lat="46.77420873800003">
+  <ele>191.77360000000044</ele>
+  <name>Kislengyel</name>
+  <desc>Malom kulcsosház - A kulcsosház bejárata mellett, az előtető faoszlopán. (DDKPH_17_1)</desc>
+ </wpt>
+ <wpt lon="17.885232467000037" lat="46.255459468000026">
+  <ele>158.81789999999455</ele>
+  <name>Gálosfa</name>
+  <desc>OKK információs tábla - Az információs táblán a vegyesbolttal szemben. (DD075INF) (DDKPH_35)</desc>
+ </wpt>
+ <wpt lon="17.42315926200007" lat="46.496573571000056">
+  <ele>138.77150000000256</ele>
+  <name>Mesztegnyő</name>
+  <desc>Faluház - A bejárat melletti tornác téglaoszlopán. (DDKPH_29_2)</desc>
+ </wpt>
+ <wpt lon="16.565435551000064" lat="47.221786878000046">
+  <ele>245.11879999999655</ele>
+  <name>Szombathely-Olad</name>
+  <desc>Szombathelyi Parkerdő, Parkerdei büfé - A büfé bejáratánál, a léckerítésen. (DDKPH_03)</desc>
+ </wpt>
+ <wpt lon="16.761869751000063" lat="46.703118766000046">
+  <ele>198.99580000000424</ele>
+  <name>Zalatárnok</name>
+  <desc>Koktél presszó - A presszó fedett teraszának lambériaburkolatú oldalfalán. (DDKPH_18_1)</desc>
+ </wpt>
+ <wpt lon="18.635445849000064" lat="46.27508347100007">
+  <ele>143.472299999994</ele>
+  <name>Szálka</name>
+  <desc>Trófea söröző és ABC - A két üzlet közötti teraszon, az ablakmélyedésben. (DDKPH_48)</desc>
+ </wpt>
+ <wpt lon="17.423196107000024" lat="46.49583927400005">
+  <ele>138.77090000000317</ele>
+  <name>Mesztegnyő</name>
+  <desc>Tó bisztró - Az élelmiszerbolt mellett lévő kocsma pultjánál. (DDKPH_29_1)</desc>
+ </wpt>
+ <wpt lon="17.287578808000035" lat="46.50839168600004">
+  <ele>125.09450000000652</ele>
+  <name>Kisvid</name>
+  <desc>OKK információs tábla - Az információs táblán, a buszmegállónál. (DDKPH_28_B)</desc>
+ </wpt>
+ <wpt lon="16.702937617000032" lat="46.53753682300004">
+  <ele>187.50920000000042</ele>
+  <name>Lispeszentadorján</name>
+  <desc>Zöld Zóna Büfé - Az épület udvar felőli tornácának faoszlopán. (DDKPH_20_B)</desc>
+ </wpt>
+ <wpt lon="18.31854469700005" lat="46.18492828800004">
+  <ele>361.7182999999932</ele>
+  <name>Zobákpuszta</name>
+  <desc>Vargánya-tanya - A gyermek és ifjúsági tábor kapuja mellett, az épület falán. (DDKPH_42)</desc>
+ </wpt>
+ <wpt lon="17.17814062700006" lat="46.52571223500007">
+  <ele>123.16830000000482</ele>
+  <name>Zalakomár</name>
+  <desc>Orvosi rendelő - Az orvosi rendelő előtetőjének oszlopán. (DDKPH_27)</desc>
+ </wpt>
+ <wpt lon="18.36907665500007" lat="46.21096484600008">
+  <ele>407.55620000000636</ele>
+  <name>Kisújbánya</name>
+  <desc>Kisújbányai kulcsosház - A kulcsosház falán, a villanyóraszekrény mellett. (DDKPH_43)</desc>
+ </wpt>
+ <wpt lon="16.74347146300005" lat="46.49338751300007">
+  <ele>181.17209999999614</ele>
+  <name>Kistolmács</name>
+  <desc>Tó büfé - A bejárati ajtó mellett, a falon. (DDKPH_21_B)</desc>
+ </wpt>
+ <wpt lon="16.421046542000056" lat="46.83849814000007">
+  <ele>226.28109999999288</ele>
+  <name>Őriszentpéter</name>
+  <desc>Centrum étterem, panzió - Az étterem bejárata mellett, a külső falon. (DDKPH_11)</desc>
+ </wpt>
+ <wpt lon="16.727579223000077" lat="46.52712377300003">
+  <ele>199.14770000000135</ele>
+  <name>Bázakerettye</name>
+  <desc>Falusi szupermarket - A bolt teraszán, oszlopon. (DDKPH_21)</desc>
+ </wpt>
+ <wpt lon="17.99495164900003" lat="46.18228430900007">
+  <ele>356.7749999999942</ele>
+  <name>Hollófészek</name>
+  <desc>OKK információs tábla - A kilátó mellett található információs táblán. (DDKPH_36_B)</desc>
+ </wpt>
+</gpx>

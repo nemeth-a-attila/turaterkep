@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<gpx version="1.1" creator="heyjoe.hu" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+<wpt lat="47.8221" lon="19.0345">
+    <name>Verőce</name>
+    <desc>Oázis cukrászda 2621 Árpád u. 36</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.8507" lon="19.1057">
+    <name>Katalinpuszta</name>
+    <desc>Katalinpuszta kirándulóközpont, fadoboz az OKT pecsét mellett</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.8021" lon="19.178">
+    <name>Kosd</name>
+    <desc>Fácán söröző, 2612 Dózsa György út 2</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.7902" lon="19.2164">
+    <name>Rád</name>
+    <desc>Szóltam presszó, 2613 Váci út 11</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.7453" lon="19.212">
+    <name>Vácduka</name>
+    <desc>N.R.G.A élelmiszerbolt, 2167 Béke tér 4</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.7176" lon="19.184">
+    <name>Sződ</name>
+    <desc>Coop üzlet, 2134 Dózsa György u.139</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.7091" lon="19.2362">
+    <name>Vácrátót</name>
+    <desc>Sakál tanya söröző, 2163 Alkotmány út 7</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.6865" lon="19.2821">
+    <name>Őrbottyán</name>
+    <desc>COOP üzlet, 2162 Őrbottyán, Rákóczi Ferenc u.165</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.6758" lon="19.3663">
+    <name>Vácegres</name>
+    <desc>Élelmiszerbolt, 2184 Szabadság u.42</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.6751" lon="19.365">
+    <name>Vácegres</name>
+    <desc>Polgármesteri hivatal, 2184 Szabadság u.45</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.5981" lon="19.3967">
+    <name>Máriabesnyő</name>
+    <desc>Mater Salvatoris lelkigyakorlatos ház, templomtól feljebb található épület.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.5956" lon="19.3477">
+    <name>Gödöllő</name>
+    <desc>Gödöllői Királyi Kastély, tourinform </desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.5375" lon="19.3899">
+    <name>Isaszeg</name>
+    <desc>Rózsa presszó, 2117 Aulich u.23</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.4294" lon="19.3937">
+    <name>Gyömrő</name>
+    <desc>C-Vágány büfé, 2230 Vörösmarty u.16</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.3853" lon="19.4123">
+    <name>Péteri</name>
+    <desc>Delta Presso, 2209 Petőfi Sándor u.48 (2023.09.21-től)</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.2971" lon="19.4265">
+    <name>Csévharaszt</name>
+    <desc>Csacsi vegyesbolt, 2212 Ady Ender u.49</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.2938" lon="19.226">
+    <name>Ócsa</name>
+    <desc>Éden food &Cafe, 2364 Ócsa,Bajcsy-Zsilinszky u.32</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.276" lon="19.0653">
+    <name>Dunavarsány</name>
+    <desc>Bakterház pizzéria, 2336 Vasút sor 11</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.2726" lon="18.9876">
+    <name>Szigetcsép</name>
+    <desc>Bringa Bár Pizzéria, 2317 Barátság útja 16</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.2341" lon="18.9284">
+    <name>Szigetújfalu</name>
+    <desc>Czuni Cross Bár, 2319 Vasút u.22</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.1729" lon="18.9439">
+    <name>Ráckeve</name>
+    <desc>Tesco dohány bolt, 2300 Ráckeve Kossuth Lajos utca 98-100</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.1059" lon="19.0021">
+    <name>Dömsöd</name>
+    <desc>Horváth kert büfé, 2344 Felső-Dunapart 9</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.114" lon="19.0872">
+    <name>Apaj</name>
+    <desc>Fecó borozó, Toldi Miklós u és Budai út sarka</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.6808" lon="19.2651">
+    <name>Őrbottyán </name>
+    <desc>Tökjó pizzéria, 2162 Őrbottyán, Fő út 89</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.2916" lon="19.3495">
+    <name>Csévharaszt</name>
+    <desc></desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+</gpx>

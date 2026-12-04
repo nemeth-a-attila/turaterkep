@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<gpx version="1.1" creator="heyjoe.hu" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+<wpt lat="47.327" lon="17.8415">
+    <name>Porva-Csesznek vasútállomás</name>
+    <desc>Vasútállomás épületén található térkép utolsó túraajánlatának hossza, és ideje</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.3559" lon="17.8818">
+    <name>Csesznek</name>
+    <desc>Bélyegzés  a Várvölgy Vendéglőben.  Vár u. 38.  Nyitva: 9:00-20:00 Hétfő szünnap!</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.3599" lon="17.822">
+    <name>Vinye</name>
+    <desc>A bélyegző a Vinye.hu büfében található, a pultnál kell kérni.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.3262" lon="17.824">
+    <name>Üveghuta</name>
+    <desc>A kútágast felújították, a rajta található jelzéseket kell megszámolni</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.3088" lon="17.8134">
+    <name>Porva</name>
+    <desc>Bélyegző a Penics Büfében</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.2842" lon="17.794">
+    <name>Szépalma</name>
+    <desc>Bélyegző a Hotel recepcióján</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.2685" lon="17.7551">
+    <name>Erdészeti Emléktábla</name>
+    <desc>A tábla hetedik sora</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.2523" lon="17.7288">
+    <name>Bakonybél</name>
+    <desc>A buszmegállónál található boltban lehet kérni az Ösvénytaposó pecsétet, de elfogadjuk az OKT bakonybéli pecsétet is.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.2067" lon="17.7597">
+    <name>Ráktanya</name>
+    <desc>A főépületnek hány ablaka látszik az útról? (rácsos ablakok)</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.1907" lon="17.7368">
+    <name>Középső-Hajag</name>
+    <desc>Hány darab adótorony található a hegytetőn?</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.1315" lon="17.7522">
+    <name>Herend</name>
+    <desc>Bélyegző az Imbisz Sétány Sörözőben</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+</gpx>

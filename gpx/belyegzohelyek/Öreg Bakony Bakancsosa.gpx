@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gpx xmlns="http://www.topografix.com/GPX/1/1" version="1.1" creator="https://mapy.com/">
+	<wpt lat="47.340637" lon="17.779402">
+		<name>Bejáró-barlang</name>
+	</wpt>
+	<wpt lat="47.345418" lon="17.787749">
+		<name>Pápalátó-kő</name>
+	</wpt>
+	<wpt lat="47.350088" lon="17.800342">
+		<name>Likas-kő-barlang</name>
+	</wpt>
+	<wpt lat="47.288246" lon="17.715978">
+		<name>Odvas-kő-barlang</name>
+	</wpt>
+	<wpt lat="47.238476" lon="17.764443">
+		<name>Oltár-kő</name>
+	</wpt>
+	<wpt lat="47.213021" lon="17.744000">
+		<name>Szekrényes-kő</name>
+	</wpt>
+	<wpt lat="47.189794" lon="17.750694">
+		<name>Törkő-lik</name>
+	</wpt>
+	<wpt lat="47.231688" lon="17.672610">
+		<name>Pénz-lik-barlang</name>
+	</wpt>
+	<wpt lat="47.255302" lon="17.663142">
+		<name>Királykapu</name>
+	</wpt>
+	<wpt lat="47.242421" lon="17.812914">
+		<name>Zoltay-forrás</name>
+	</wpt>
+	<wpt lat="47.216270" lon="17.701865">
+		<name>Tiszta-víz</name>
+	</wpt>
+	<wpt lat="47.262714" lon="17.748924">
+		<name>Pörgöl-barlang</name>
+	</wpt>
+	<wpt lat="47.286267" lon="17.794455">
+		<name>Szépalmapuszta, arborétum</name>
+	</wpt>
+	<wpt lat="47.294385" lon="17.754613">
+		<name>Kőris-hegy</name>
+	</wpt>
+	<wpt lat="47.252889" lon="17.728148">
+		<name>Bakonybél, Erdők Háza</name>
+	</wpt>
+	<wpt lat="47.262605" lon="17.877356">
+		<name>Zirc, arborétum</name>
+	</wpt>
+</gpx>
+

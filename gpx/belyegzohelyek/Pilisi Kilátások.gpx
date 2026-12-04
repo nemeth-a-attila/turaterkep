@@ -1,0 +1,148 @@
+<?xml version="1.0"?>
+<gpx version="1.1" creator="GDAL 3.6.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ogr="http://osgeo.org/gdal" xmlns="http://www.topografix.com/GPX/1/1" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+<metadata><bounds minlat="47.624766993999998" minlon="18.803850012000002" maxlat="47.728000022000003" maxlon="18.982066959000001"/></metadata>                  
+<wpt lat="47.686583027" lon="18.842583038">
+  <ele>363.0</ele>
+  <time>2017-04-03T11:41:46Z</time>
+  <name>Pilisi Kilátások - Basina</name>
+  <cmt>2017.04.03 11:41</cmt>
+  <desc>2017.04.03 11:41</desc>
+  <link href="https://geocaching.hu/poi.geo?id=184491"></link>
+  <sym>Trail Head</sym>
+  <extensions>
+    <ogr:gpxx_WaypointExtension>        &lt;gpxx:DisplayMode&gt;SymbolAndName&lt;/gpxx:DisplayMode&gt;      </ogr:gpxx_WaypointExtension>
+  </extensions>
+</wpt>
+<wpt lat="47.688632989" lon="18.872716986">
+  <ele>755.0</ele>
+  <time>2017-04-03T10:28:29Z</time>
+  <name>Pilisi Kilátások - Boldog Özséb kilátó</name>
+  <cmt>2017.04.03 10:28</cmt>
+  <desc>2017.04.03 10:28</desc>
+  <link href="https://geocaching.hu/poi.geo?id=184477"></link>
+  <sym>Trail Head</sym>
+  <extensions>
+    <ogr:gpxx_WaypointExtension>        &lt;gpxx:DisplayMode&gt;SymbolAndName&lt;/gpxx:DisplayMode&gt;      </ogr:gpxx_WaypointExtension>
+  </extensions>
+</wpt>
+<wpt lat="47.728000022" lon="18.820417011">
+  <ele>570.0</ele>
+  <time>2017-03-21T20:47:33Z</time>
+  <name>Pilisi Kilátások - Fekete-hegy</name>
+  <cmt>2017.03.21 20:47</cmt>
+  <desc>2017.03.21 20:47</desc>
+  <link href="https://geocaching.hu/poi.geo?id=184340"></link>
+  <sym>Trail Head</sym>
+  <extensions>
+    <ogr:gpxx_WaypointExtension>        &lt;gpxx:DisplayMode&gt;SymbolAndName&lt;/gpxx:DisplayMode&gt;      </ogr:gpxx_WaypointExtension>
+  </extensions>
+</wpt>
+<wpt lat="47.719666986" lon="18.852066994">
+  <ele>572.0</ele>
+  <time>2016-06-23T18:34:29Z</time>
+  <name>Pilisi Kilátások - Fekete-kő</name>
+  <cmt>2016.06.23 18:34</cmt>
+  <desc>2016.06.23 18:34</desc>
+  <link href="https://geocaching.hu/poi.geo?id=181126"></link>
+  <sym>Trail Head</sym>
+  <extensions>
+    <ogr:gpxx_WaypointExtension>        &lt;gpxx:DisplayMode&gt;SymbolAndName&lt;/gpxx:DisplayMode&gt;      </ogr:gpxx_WaypointExtension>
+  </extensions>
+</wpt>
+<wpt lat="47.663032981" lon="18.920199964">
+  <ele>478.0</ele>
+  <time>2016-06-20T12:55:47Z</time>
+  <name>Pilisi Kilátások - Hosszú-hegy</name>
+  <cmt>2016.06.20 12:55</cmt>
+  <desc>2016.06.20 12:55</desc>
+  <link href="https://geocaching.hu/poi.geo?id=181114"></link>
+  <sym>Trail Head</sym>
+  <extensions>
+    <ogr:gpxx_WaypointExtension>        &lt;gpxx:DisplayMode&gt;SymbolAndName&lt;/gpxx:DisplayMode&gt;      </ogr:gpxx_WaypointExtension>
+  </extensions>
+</wpt>
+<wpt lat="47.724000011" lon="18.803850012">
+  <ele>474.0</ele>
+  <time>2016-06-23T18:28:36Z</time>
+  <name>Pilisi Kilátások - Kétágú-hegy</name>
+  <cmt>2016.06.23 18:28</cmt>
+  <desc>2016.06.23 18:28</desc>
+  <link href="https://geocaching.hu/poi.geo?id=181125"></link>
+  <sym>Trail Head</sym>
+  <extensions>
+    <ogr:gpxx_WaypointExtension>        &lt;gpxx:DisplayMode&gt;SymbolAndName&lt;/gpxx:DisplayMode&gt;      </ogr:gpxx_WaypointExtension>
+  </extensions>
+</wpt>
+<wpt lat="47.624766994" lon="18.982066959">
+  <ele>529.0</ele>
+  <time>2017-04-03T11:10:03Z</time>
+  <name>Pilisi Kilátások - Nagy-Kevély</name>
+  <cmt>2017.04.03 11:10</cmt>
+  <desc>2017.04.03 11:10</desc>
+  <link href="https://geocaching.hu/poi.geo?id=184483"></link>
+  <sym>Trail Head</sym>
+  <extensions>
+    <ogr:gpxx_WaypointExtension>        &lt;gpxx:DisplayMode&gt;SymbolAndName&lt;/gpxx:DisplayMode&gt;      </ogr:gpxx_WaypointExtension>
+  </extensions>
+</wpt>
+<wpt lat="47.64864997" lon="18.835182991">
+  <ele>452.0</ele>
+  <time>2017-04-03T11:00:35Z</time>
+  <name>Pilisi Kilátások - Nagy-kopasz</name>
+  <cmt>2017.04.03 11:00</cmt>
+  <desc>2017.04.03 11:00</desc>
+  <link href="https://geocaching.hu/poi.geo?id=184481"></link>
+  <sym>Trail Head</sym>
+  <extensions>
+    <ogr:gpxx_WaypointExtension>        &lt;gpxx:DisplayMode&gt;SymbolAndName&lt;/gpxx:DisplayMode&gt;      </ogr:gpxx_WaypointExtension>
+  </extensions>
+</wpt>
+<wpt lat="47.646600008" lon="18.973916983">
+  <ele>332.0</ele>
+  <time>2016-06-23T18:04:31Z</time>
+  <name>Pilisi Kilátások - Oszoly</name>
+  <cmt>2016.06.23 18:04</cmt>
+  <desc>2016.06.23 18:04</desc>
+  <link href="https://geocaching.hu/poi.geo?id=181124"></link>
+  <sym>Trail Head</sym>
+  <extensions>
+    <ogr:gpxx_WaypointExtension>        &lt;gpxx:DisplayMode&gt;SymbolAndName&lt;/gpxx:DisplayMode&gt;      </ogr:gpxx_WaypointExtension>
+  </extensions>
+</wpt>
+<wpt lat="47.705217004" lon="18.838267028">
+  <ele>420.0</ele>
+  <time>2014-11-15T20:39:13Z</time>
+  <name>Pilisi Kilátások ph (Klastrompuszta)</name>
+  <cmt>2014.11.15 20:39</cmt>
+  <desc>2014.11.15 20:39</desc>
+  <link href="https://geocaching.hu/poi.geo?id=174066"></link>
+  <sym>Trail Head</sym>
+  <extensions>
+    <ogr:gpxx_WaypointExtension>        &lt;gpxx:DisplayMode&gt;SymbolAndName&lt;/gpxx:DisplayMode&gt;      </ogr:gpxx_WaypointExtension>
+  </extensions>
+</wpt>
+<wpt lat="47.688082969" lon="18.866567016">
+  <ele>689.0</ele>
+  <time>2014-11-02T17:49:22Z</time>
+  <name>Pilisi Kilátások ph (Pilis)</name>
+  <cmt>2014.11.02 17:49</cmt>
+  <desc>2014.11.02 17:49</desc>
+  <link href="https://geocaching.hu/poi.geo?id=173735"></link>
+  <sym>Trail Head</sym>
+  <extensions>
+    <ogr:gpxx_WaypointExtension>        &lt;gpxx:DisplayMode&gt;SymbolAndName&lt;/gpxx:DisplayMode&gt;      </ogr:gpxx_WaypointExtension>
+  </extensions>
+</wpt>
+<wpt lat="47.631217036" lon="18.86605002">
+  <ele>357.0</ele>
+  <time>2017-09-03T20:56:29Z</time>
+  <name>Pilisi-kilátások (Vörös-hegy)</name>
+  <cmt>2017.09.03 20:56</cmt>
+  <desc>2017.09.03 20:56</desc>
+  <link href="https://geocaching.hu/poi.geo?id=186858"></link>
+  <sym>Trail Head</sym>
+  <extensions>
+    <ogr:gpxx_WaypointExtension>        &lt;gpxx:DisplayMode&gt;SymbolAndName&lt;/gpxx:DisplayMode&gt;      </ogr:gpxx_WaypointExtension>
+  </extensions>
+</wpt>
+</gpx>

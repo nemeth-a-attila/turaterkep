@@ -18,6 +18,38 @@ const mapTracks = {
     features: []
 };
 
+const stampDir = path.join(ROOT, "belyegzohelyek");
+const stampMovements = [
+    ["3F", "Három forrás útja a Pilisben"], ["PV", "Pilis Vándorlás"],
+    ["PCSP", "Pilisi CsupaPiros"], ["PK", "Pilisi Kilátások"],
+    ["VP", "Visegrádi Pirosút"], ["JKVH", "Jó kilátások - Visegrádi-hegység"],
+    ["OBB", "Öreg Bakony Bakancsosa"], ["RFE", "Rómer Flóris Emlékút"],
+    ["PMP", "Pest Megyei Piros"], ["DBE", "Dornyai Béla Emlékút"],
+    ["BFK", "Balaton-felvidéki Kéktúra"], ["DDP", "Dél-dunántúli Piros"],
+    ["KDP", "Közép-dunántúli Piros"], ["AK", "Alföldi Kéktúra"],
+    ["RPDDK", "Rockenbauer Pál Dél-dunántúli Kéktúra"], ["OKT", "Országos Kéktúra"]
+];
+
+function readGpxWaypoints(filePath, filename, movementCode) {
+    const content = fs.readFileSync(filePath, "utf8");
+    const waypoints = /<wpt\b([^>]*)>([\s\S]*?)<\/wpt>|<wpt\b([^>]*)\/>/gi;
+    let match;
+    while ((match = waypoints.exec(content)) !== null) {
+        const attributes = match[1] ?? match[3];
+        const lat = Number(attributes.match(/\blat=["']([^"']+)["']/i)?.[1]);
+        const lon = Number(attributes.match(/\blon=["']([^"']+)["']/i)?.[1]);
+        if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
+        const body = match[2] || "";
+        const textTag = tag => body.match(new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)<\\/${tag}>`, "i"))?.[1]
+            ?.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'") || "";
+        mapTracks.features.push({
+            type: "Feature",
+            properties: { category: "stamp", movementCode, movement: stampMovements.find(([code]) => code === movementCode)?.[1], filename, name: textTag("name"), description: textTag("desc") },
+            geometry: { type: "Point", coordinates: [lon, lat] }
+        });
+    }
+}
+
 function distanceInKm(a, b) {
     const earthRadiusKm = 6371;
     const toRadians = value => value * Math.PI / 180;
@@ -193,6 +225,21 @@ if (fs.existsSync(completedDir)) {
                 }
             });
         }
+    }
+}
+
+//
+// BÉLYEGZŐHELYEK
+//
+
+if (fs.existsSync(stampDir)) {
+    const normalize = value => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("hu-HU");
+    for (const filename of fs.readdirSync(stampDir).filter(file => file.toLowerCase().endsWith(".gpx")).sort()) {
+        const normalizedFilename = normalize(filename.replace(/\.gpx$/i, ""));
+        const movement = stampMovements.find(([code, name]) =>
+            normalizedFilename === normalize(name) || normalizedFilename.startsWith(normalize(name))
+        );
+        if (movement) readGpxWaypoints(path.join(stampDir, filename), filename, movement[0]);
     }
 }
 

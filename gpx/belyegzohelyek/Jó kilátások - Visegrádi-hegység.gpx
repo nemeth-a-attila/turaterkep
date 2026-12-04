@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<gpx xmlns="http://www.topografix.com/GPX/1/1" creator="MapSource 6.16.3" version="1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+
+  <metadata>
+    <link href="http://www.garmin.com">
+      <text>Garmin International</text>
+    </link>
+    <time>2024-05-29T09:34:33Z</time>
+    <bounds maxlat="47.812983300536871" maxlon="19.07420402392745" minlat="47.667531967163086" minlon="18.821299960836768"/>
+  </metadata>
+
+  <wpt lat="47.711162036284804" lon="19.049470033496618">
+    <ele>455.88799999999998</ele>
+    <time>2019-10-30T10:03:03Z</time>
+    <name>Asztal-kő</name>
+    <cmt>Asztal-kő</cmt>
+    <desc>Asztal-kő</desc>
+    <sym>Trail Head</sym>
+    <extensions>
+      <gpxx:WaypointExtension xmlns:gpxx="http://www.garmin.com/xmlschemas/GpxExtensions/v3">
+        <gpxx:DisplayMode>SymbolAndName</gpxx:DisplayMode>
+      </gpxx:WaypointExtension>
+    </extensions>
+  </wpt>
+
+  <wpt lat="47.667531967163086" lon="18.988489005714655">
+    <ele>319</ele>
+    <time>2019-10-29T09:50:56Z</time>
+    <name>Csikóvár(ak)</name>
+    <cmt>Csikóvár(ak)</cmt>
+    <desc>Csikóvár(ak)</desc>
+    <sym>Trail Head</sym>
+    <extensions>
+      <gpxx:WaypointExtension xmlns:gpxx="http://www.garmin.com/xmlschemas/GpxExtensions/v3">
+        <gpxx:DisplayMode>SymbolAndName</gpxx:DisplayMode>
+      </gpxx:WaypointExtension>
+    </extensions>
+  </wpt>
+
+  <wpt lat="47.812983300536871" lon="18.821299960836768">
+    <ele>198</ele>
+    <time>2019-11-04T09:46:57Z</time>
+    <name>Hideglelõs-kereszt</name>
+    <cmt>Hideglelõs-kereszt</cmt>
+    <desc>Hideglelõs-kereszt</desc>
+    <sym>Trail Head</sym>
+    <extensions>
+      <gpxx:WaypointExtension xmlns:gpxx="http://www.garmin.com/xmlschemas/GpxExtensions/v3">
+        <gpxx:DisplayMode>SymbolAndName</gpxx:DisplayMode>
+      </gpxx:WaypointExtension>
+    </extensions>
+  </wpt>
+
+  <wpt lat="47.751416629180312" lon="18.844266626983881">
+    <ele>458</ele>
+    <time>2019-11-04T09:45:08Z</time>
+    <name>Hirsc-orom</name>
+    <cmt>Hirsc-orom</cmt>
+    <desc>Hirsc-orom</desc>
+    <sym>Trail Head</sym>
+    <extensions>
+      <gpxx:WaypointExtension xmlns:gpxx="http://www.garmin.com/xmlschemas/GpxExtensions/v3">
+        <gpxx:DisplayMode>SymbolAndName</gpxx:DisplayMode>
+      </gpxx:WaypointExtension>
+    </extensions>
+  </wpt>
+
+  <wpt lat="47.69675899296999" lon="19.07420402392745">
+    <ele>284.73099999999999</ele>
+    <time>2019-10-30T08:20:48Z</time>
+    <name>Kada-csúcs</name>
+    <cmt>Kada-csúcs</cmt>
+    <desc>Kada-csúcs</desc>
+    <sym>Trail Head</sym>
+    <extensions>
+      <gpxx:WaypointExtension xmlns:gpxx="http://www.garmin.com/xmlschemas/GpxExtensions/v3">
+        <gpxx:DisplayMode>SymbolAndName</gpxx:DisplayMode>
+      </gpxx:WaypointExtension>
+    </extensions>
+  </wpt>
+
+  <wpt lat="47.768383026123047" lon="19.005246022716165">
+    <ele>521</ele>
+    <time>2019-11-02T11:30:18Z</time>
+    <name>Moli-pihenő</name>
+    <cmt>Moli-pihenő</cmt>
+    <desc>Moli-pihenő</desc>
+    <sym>Trail Head</sym>
+    <extensions>
+      <gpxx:WaypointExtension xmlns:gpxx="http://www.garmin.com/xmlschemas/GpxExtensions/v3">
+        <gpxx:DisplayMode>SymbolAndName</gpxx:DisplayMode>
+      </gpxx:WaypointExtension>
+    </extensions>
+  </wpt>
+
+  <wpt lat="47.795076370239258" lon="18.9898681640625">
+    <ele>352</ele>
+    <time>2019-11-04T09:49:08Z</time>
+    <name>Nagy-Villám</name>
+    <cmt>Nagy-Villám</cmt>
+    <desc>Nagy-Villám</desc>
+    <sym>Trail Head</sym>
+    <extensions>
+      <gpxx:WaypointExtension xmlns:gpxx="http://www.garmin.com/xmlschemas/GpxExtensions/v3">
+        <gpxx:DisplayMode>SymbolAndName</gpxx:DisplayMode>
+      </gpxx:WaypointExtension>
+    </extensions>
+  </wpt>
+
+  <wpt lat="47.673426037654281" lon="19.016837021335959">
+    <ele>363</ele>
+    <time>2019-10-29T13:29:36Z</time>
+    <name>Petőfi-pihenő</name>
+    <cmt>Petőfi-pihenő</cmt>
+    <desc>Petőfi-pihenő</desc>
+    <sym>Trail Head</sym>
+    <extensions>
+      <gpxx:WaypointExtension xmlns:gpxx="http://www.garmin.com/xmlschemas/GpxExtensions/v3">
+        <gpxx:DisplayMode>SymbolAndName</gpxx:DisplayMode>
+      </gpxx:WaypointExtension>
+    </extensions>
+  </wpt>
+
+  <wpt lat="47.739458084106445" lon="18.920474052429199">
+    <ele>638</ele>
+    <time>2019-11-04T09:49:56Z</time>
+    <name>Prédikálószék</name>
+    <cmt>Prédikálószék</cmt>
+    <desc>Prédikálószék</desc>
+    <sym>Trail Head</sym>
+    <extensions>
+      <gpxx:WaypointExtension xmlns:gpxx="http://www.garmin.com/xmlschemas/GpxExtensions/v3">
+        <gpxx:DisplayMode>SymbolAndName</gpxx:DisplayMode>
+      </gpxx:WaypointExtension>
+    </extensions>
+  </wpt>
+
+  <wpt lat="47.722933329641819" lon="18.89084997586906">
+    <ele>693</ele>
+    <time>2021-06-22T10:48:45Z</time>
+    <name>Rezső-kilátó (Dobogókő)</name>
+    <cmt>Rezső-kilátó (Dobogókő)</cmt>
+    <desc>Rezső-kilátó (Dobogókő)</desc>
+    <sym>Trail Head</sym>
+    <extensions>
+      <gpxx:WaypointExtension xmlns:gpxx="http://www.garmin.com/xmlschemas/GpxExtensions/v3">
+        <gpxx:DisplayMode>SymbolAndName</gpxx:DisplayMode>
+      </gpxx:WaypointExtension>
+    </extensions>
+  </wpt>
+
+  <wpt lat="47.731016669422388" lon="18.896883353590965">
+    <ele>484</ele>
+    <time>2024-05-29T09:33:47Z</time>
+    <name>Rám-hegy (Rókaszikla)</name>
+    <cmt>Rókaszikla</cmt>
+    <desc>Rókaszikla</desc>
+    <sym>Trail Head</sym>
+    <extensions>
+      <gpxx:WaypointExtension xmlns:gpxx="http://www.garmin.com/xmlschemas/GpxExtensions/v3">
+        <gpxx:DisplayMode>SymbolAndName</gpxx:DisplayMode>
+      </gpxx:WaypointExtension>
+    </extensions>
+  </wpt>
+
+  <wpt lat="47.73160457611084" lon="19.057631492614746">
+    <ele>517</ele>
+    <time>2019-11-04T09:51:55Z</time>
+    <name>Vörös-Kő</name>
+    <cmt>Vörös-Kő</cmt>
+    <desc>Vörös-Kő</desc>
+    <sym>Trail Head</sym>
+    <extensions>
+      <gpxx:WaypointExtension xmlns:gpxx="http://www.garmin.com/xmlschemas/GpxExtensions/v3">
+        <gpxx:DisplayMode>SymbolAndName</gpxx:DisplayMode>
+      </gpxx:WaypointExtension>
+    </extensions>
+  </wpt>
+
+</gpx>

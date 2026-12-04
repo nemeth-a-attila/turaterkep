@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<gpx version="1.1" creator="heyjoe.hu" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+<wpt lat="47.1669" lon="18.1221">
+    <name>Pétfürdő</name>
+    <desc>Pétfürdő MÁV állomás: A doboz az állomással szemben lévő 2 ágú villanyoszlopon van.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.1078" lon="18.0391">
+    <name>Királyszentistván</name>
+    <desc>A jubileumi Emlékpark tábláján van.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.0971" lon="18.0186">
+    <name>Litér</name>
+    <desc>A 72-es út melletti parkolóban lévő büfé teraszán található.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.029" lon="18.0153">
+    <name>Balatonalmádi</name>
+    <desc>MÁV állomási aluljáró előtt álló turisztikai táblán van a doboz (északi oldal, ahol az étterem és a fagylaltozó is van).</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="47.0073" lon="17.9802">
+    <name>Csere-hegy</name>
+    <desc>A kilátóhoz tartozó fedett terasz tartó oszlopán van.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.9946" lon="17.9737">
+    <name>Alsóörs</name>
+    <desc>A jelzésen lévő kocsma falán található a doboz.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.9828" lon="17.9207">
+    <name>Csopak</name>
+    <desc>A torony előtt lévő park szélén lévő villanyoszlopon van a bélyegző (a buszmegálló irányában).</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.9614" lon="17.874">
+    <name>Balatonfüred</name>
+    <desc>A Vörös-templommal szemben lévő buszmegálló faoszlopán van a doboz.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.9858" lon="17.7946">
+    <name>Cseri kastély</name>
+    <desc>A felső kapubejárat után lévő fán van.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.9728" lon="17.7719">
+    <name>Zádorvár</name>
+    <desc>A vár területén lévő pihenőben van.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.9363" lon="17.7068">
+    <name>Halom-hegy</name>
+    <desc>A hegy mencshelyi oldalán lévő turistaút elágazásnál a tájékoztató táblán van.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.9142" lon="17.6741">
+    <name>Szentantalfa</name>
+    <desc>A település közepén lévő útkanyarban elhelyezett turisztikai tábla oldalára került fel a doboz.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.8911" lon="17.6487">
+    <name>Hegyestű</name>
+    <desc>A Hegyes-tű elágazásánál lévő táblán.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.8498" lon="17.6004">
+    <name>Kővágóörs</name>
+    <desc>A templom előtt lévő Hősök Kútja mögötti fán található a doboz.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.8363" lon="17.5492">
+    <name>Salföld</name>
+    <desc>A település autóbusz végállomásánál egy fán.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+<wpt lat="46.7883" lon="17.5066">
+    <name>Badacsony </name>
+    <desc>A vasúti átjáró és a 71-es út közötti fenyőfán van.</desc>
+    <sym>Trail Head</sym>
+
+  </wpt>
+</gpx>

@@ -12,6 +12,19 @@ const mapTracks = await loadMapTracks();
     };
     const routeLayers = { planned: [], completed: [] };
     const routeFeatures = [];
+    const stampDefinitions = [
+        ['3F', 'Három forrás útja a Pilisben', '#e67e22'], ['PV', 'Pilis Vándorlás', '#8e44ad'],
+        ['PCSP', 'Pilisi CsupaPiros', '#d7191c'], ['PK', 'Pilisi Kilátások', '#f39c12'],
+        ['VP', 'Visegrádi Pirosút', '#d7191c'], ['JKVH', 'Jó kilátások - Visegrádi-hegység', '#159947'],
+        ['OBB', 'Öreg Bakony Bakancsosa', '#795548'], ['RFE', 'Rómer Flóris Emlékút', '#159947'],
+        ['PMP', 'Pest Megyei Piros', '#d7191c'], ['DBE', 'Dornyai Béla Emlékút', '#d7191c'],
+        ['BFK', 'Balaton-felvidéki Kéktúra', '#1665c1'], ['DDP', 'Dél-dunántúli Piros', '#d7191c'],
+        ['KDP', 'Közép-dunántúli Piros', '#d7191c'], ['AK', 'Alföldi Kéktúra', '#1665c1'],
+        ['RPDDK', 'Rockenbauer Pál Dél-dunántúli Kéktúra', '#1665c1'], ['OKT', 'Országos Kéktúra', '#1665c1']
+    ];
+    const savedStampStyles = JSON.parse(localStorage.getItem('turaterkep-stamp-styles') || '{}');
+    const stampColors = Object.fromEntries(stampDefinitions.map(([code, , color]) => [code, savedStampStyles[code] || color]));
+    const stampLayers = {};
     const movementCodes = {
         'Balaton-felvidéki Kéktúra': 'BFK', 'Budai Zöld': 'BZ', 'Dornyai Béla Emlékút': 'DBE',
         'Dél-Dunántúli Piros': 'DDP', 'Gödöllői Kéktúra': 'GK', 'Három forrás útja a Pilisben': '3F',
@@ -27,7 +40,7 @@ const mapTracks = await loadMapTracks();
         })?.[1];
     };
     const initialUrl = new URLSearchParams(location.search);
-    const urlStatePresent = ['base', 'signs', 'planned', 'completed'].some(key => initialUrl.has(key));
+    const urlStatePresent = ['base', 'signs', 'planned', 'completed', 'stamps'].some(key => initialUrl.has(key));
     const baseLayers = {};
 
     //
@@ -172,6 +185,20 @@ const mapTracks = await loadMapTracks();
         });
     }
 
+    const escapeHtml = value => String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
+    const stampFeatures = mapTracks.features.filter(feature => feature.properties.category === 'stamp');
+    const stampChildren = stampDefinitions.map(([code, name]) => {
+        const features = stampFeatures.filter(feature => feature.properties.movementCode === code);
+        const layer = L.geoJSON(features, {
+            pointToLayer: (feature, latlng) => L.marker(latlng, {
+                icon: L.divIcon({ className: 'stamp-marker-wrap', html: `<span class="stamp-marker" style="--stamp-color:${stampColors[code]}">✣</span>`, iconSize: [25, 25], iconAnchor: [12, 12] })
+            }),
+            onEachFeature: (feature, marker) => marker.bindPopup(`<strong>${escapeHtml(feature.properties.name || name)}</strong>${feature.properties.description ? `<br>${escapeHtml(feature.properties.description)}` : ''}`)
+        });
+        stampLayers[code] = layer;
+        return { label: name, shareCode: code, layer };
+    });
+
     //
     // TREE CONTROL
     //
@@ -237,6 +264,12 @@ const mapTracks = await loadMapTracks();
                 collapsed: true,
                 selectAllCheckbox: true,
                 children: completedChildren
+            },
+            {
+                label: 'Bélyegzőhelyek',
+                collapsed: true,
+                selectAllCheckbox: true,
+                children: stampChildren
             }
         ]
     };
@@ -255,6 +288,7 @@ treeControl.addTo(map);
     const completedEntries = completedChildren;
     const allCompletedLayers = completedChildren.flatMap(node => node.children.map(child => child.layer));
     const allPlannedLayers = plannedChildren.map(node => node.layer);
+    const stampEntries = stampChildren;
     const signLayers = { turistautak, waymarked };
     const applyUrlState = () => {
         if (initialUrl.has('base')) {
@@ -278,6 +312,11 @@ treeControl.addTo(map);
             const codes = new Set((initialUrl.get('completed') || '').split(',').filter(Boolean));
             completedEntries.filter(node => codes.has(node.shareKey)).forEach(node => node.children.forEach(child => map.addLayer(child.layer)));
         }
+        if (initialUrl.has('stamps')) {
+            Object.values(stampLayers).forEach(layer => map.removeLayer(layer));
+            const codes = new Set(initialUrl.get('stamps').split(',').filter(Boolean));
+            stampEntries.filter(node => codes.has(node.shareCode)).forEach(node => map.addLayer(node.layer));
+        }
     };
     if (urlStatePresent) applyUrlState();
 
@@ -289,6 +328,7 @@ treeControl.addTo(map);
         params.set('signs', activeSigns.length === 2 ? 'b' : activeSigns[0] || 'none');
         params.set('planned', plannedEntries.filter(node => map.hasLayer(node.layer)).map(node => node.shareCode).join(','));
         params.set('completed', completedEntries.filter(node => node.children.some(child => map.hasLayer(child.layer))).map(node => node.shareKey).join(','));
+        params.set('stamps', stampEntries.filter(node => map.hasLayer(node.layer)).map(node => node.shareCode).join(','));
         return `${location.origin}${location.pathname}?${params}`;
     };
     const syncUrl = () => history.replaceState(null, '', currentShareUrl());
@@ -407,6 +447,31 @@ treeControl.addTo(map);
         return container;
     };
     lineStyleControl.addTo(map);
+
+    const stampStyleControl = L.control({ position: 'topright' });
+    stampStyleControl.onAdd = () => {
+        const container = L.DomUtil.create('div', 'leaflet-bar line-style-control stamp-style-control');
+        container.innerHTML = `<details><summary>Bélyegzőszínek</summary><div class="line-style-panel">${stampDefinitions.map(([code, name]) => `<label>${name} <input type="color" value="${stampColors[code]}" data-stamp-code="${code}" aria-label="${name} bélyegzőszíne"></label>`).join('')}<button type="button">Alaphelyzet</button></div></details>`;
+        L.DomEvent.disableClickPropagation(container);
+        L.DomEvent.disableScrollPropagation(container);
+        const applyColor = code => {
+            stampLayers[code].eachLayer(marker => marker.setIcon(L.divIcon({ className: 'stamp-marker-wrap', html: `<span class="stamp-marker" style="--stamp-color:${stampColors[code]}">✣</span>`, iconSize: [25, 25], iconAnchor: [12, 12] })));
+            localStorage.setItem('turaterkep-stamp-styles', JSON.stringify(stampColors));
+        };
+        container.querySelectorAll('input[type="color"]').forEach(input => input.addEventListener('input', () => {
+            stampColors[input.dataset.stampCode] = input.value;
+            applyColor(input.dataset.stampCode);
+        }));
+        container.querySelector('button').addEventListener('click', () => {
+            stampDefinitions.forEach(([code, , color]) => {
+                stampColors[code] = color;
+                container.querySelector(`[data-stamp-code="${code}"]`).value = color;
+                applyColor(code);
+            });
+        });
+        return container;
+    };
+    stampStyleControl.addTo(map);
 
     //
     // TELJESÍTETT TÚRÁK AUTOMATIKUS BEKAPCSOLÁSA
