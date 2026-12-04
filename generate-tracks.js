@@ -237,7 +237,9 @@ if (fs.existsSync(stampDir)) {
     for (const filename of fs.readdirSync(stampDir).filter(file => file.toLowerCase().endsWith(".gpx")).sort()) {
         const normalizedFilename = normalize(filename.replace(/\.gpx$/i, ""));
         const movement = stampMovements.find(([code, name]) =>
-            normalizedFilename === normalize(name) || normalizedFilename.startsWith(normalize(name))
+            normalizedFilename === normalize(name)
+            || normalizedFilename.startsWith(normalize(name))
+            || (code === "PV" && normalizedFilename === normalize("Pilisi Vándorlás"))
         );
         if (movement) readGpxWaypoints(path.join(stampDir, filename), filename, movement[0]);
     }
