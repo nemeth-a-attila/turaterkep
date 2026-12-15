@@ -57,6 +57,18 @@ h1 em { color: var(--lime); font-style: normal; }
 .hero-note a { color: var(--lime); text-decoration: none; font-size: 11px; }
 
 .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--line); }
+.next-workout { position: relative; margin-top: 0; margin-bottom: 19px; padding: 22px 26px; border-color: rgba(200, 237, 118, .32); background: linear-gradient(110deg, #1d2c30, #17242b 65%); }
+.next-workout-top { display: flex; align-items: start; justify-content: space-between; gap: 20px; }
+.next-workout-heading .eyebrow { margin-bottom: 6px; }
+.next-workout-heading h2 { font-size: 21px; }
+.next-workout-heading h2 span { color: var(--muted); font-weight: 500; }
+.next-workout-badge { padding: 6px 10px; border: 1px solid rgba(200, 237, 118, .28); border-radius: 99px; color: var(--lime); font: 9px 'DM Mono', monospace; letter-spacing: .08em; }
+.next-workout-type { margin: 11px 0 7px; color: var(--lime); font-size: 11px; font-weight: 600; }
+.next-workout-plan { color: var(--text); font-size: 12px; line-height: 1.7; white-space: normal; }
+.next-workout-note { margin: 8px 0 0; color: var(--orange); font-size: 10px; }
+.next-workout-link { display: inline-flex; gap: 7px; margin-top: 12px; color: var(--muted); text-decoration: none; font-size: 10px; }
+.next-workout-link:hover { color: var(--lime); }
+.next-workout-empty { margin: 10px 0 0; color: var(--muted); font-size: 11px; }
 .stat-card { min-height: 113px; padding: 22px 24px; background: var(--surface); }
 .stat-label { color: var(--muted); font-size: 10px; }
 .stat-value { display: block; margin: 13px 0 4px; font: 700 29px Manrope, sans-serif; letter-spacing: -.04em; }
@@ -204,6 +216,9 @@ select:focus { border-color: var(--lime-dark); }
   .hero-text { font-size: 13px; }
   .hero-note { max-width: 520px; margin: 0 0 0 2px; }
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .next-workout { padding: 18px 17px; }
+  .next-workout-top { gap: 10px; }
+  .next-workout-heading h2 { font-size: 18px; }
   .stat-card { min-height: 96px; padding: 16px; }
   .stat-value { margin: 9px 0 3px; font-size: 25px; }
   .overview-grid { gap: 12px; margin-top: 12px; }

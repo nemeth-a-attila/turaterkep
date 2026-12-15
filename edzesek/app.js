@@ -79,6 +79,7 @@ function initialize() {
   const activities = app.data.activities || [];
   const dates = activities.map(a => a.local_date).filter(Boolean).sort();
   document.getElementById('data-range').textContent = dates.length ? `${shortDate(dates[0])} — ${shortDate(dates.at(-1))} · ${activities.length} FIT` : 'Nincs FIT-adat';
+  renderNextWorkout();
   renderStats();
   renderLongTerm();
   renderWeeklyChart();
@@ -90,6 +91,25 @@ function initialize() {
 
 function getPlanById(id) {
   return (app.data.plans || []).find(plan => plan.matched_activity_id === String(id)) || null;
+}
+
+function renderNextWorkout() {
+  const container = document.getElementById('next-workout');
+  if (!container) return;
+  const now = new Date();
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const next = [...(app.data.plans || [])]
+    .filter(plan => plan.planned_date >= today && !plan.matched_activity_id)
+    .sort((a, b) => a.planned_date.localeCompare(b.planned_date))[0];
+  if (!next) {
+    container.innerHTML = '<div class="next-workout-heading"><p class="eyebrow">KÖVETKEZŐ EDZÉS</p><h2>Nincs további betervezett alkalom</h2></div><p class="next-workout-empty">Amint frissül a terv, itt jelenik meg a következő edzés részletes leírása.</p>';
+    return;
+  }
+  const dayOffset = Math.round((new Date(`${next.planned_date}T12:00:00`) - new Date(`${today}T12:00:00`)) / 86400000);
+  const timing = dayOffset === 0 ? 'MA' : dayOffset === 1 ? 'HOLNAP' : 'KÖVETKEZŐ ALKALOM';
+  const workout = [next.planned_workout, next.plan_note ? `Megjegyzés: ${next.plan_note}` : ''].filter(Boolean).join('\n\n');
+  const outcome = next.existing_outcome ? `<p class="next-workout-note">Naplómegjegyzés: ${esc(next.existing_outcome)}</p>` : '';
+  container.innerHTML = `<div class="next-workout-top"><div class="next-workout-heading"><p class="eyebrow">KÖVETKEZŐ EDZÉS</p><h2>${esc(localDate(next.planned_date))} <span>· ${esc(next.planned_day || '')}</span></h2></div><span class="next-workout-badge">${timing}</span></div><p class="next-workout-type">${esc(next.planned_type || 'Tervezett edzés')} · ${esc(next.week)}. tervhét</p><div class="next-workout-plan">${esc(workout || 'Ehhez az alkalomhoz nincs részletes leírás.').replaceAll('\n', '<br>')}</div>${outcome}<a class="next-workout-link" href="#plan">Ugrás a teljes tervhez <span aria-hidden="true">↓</span></a>`;
 }
 
 function completedWeekAverage() {
