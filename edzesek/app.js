@@ -269,7 +269,12 @@ function evaluationFor(plan, activity) {
     }
   }
   const intervalNote = /\d+\s*[×x]\s*\d+\s*perc/i.test(plan.planned_workout || '') ? ' Az intervallumok végrehajtását az összidő nem igazolja; a körök részletesebb képet adhatnak.' : '';
-  const prior = (app.data.activities || []).filter(a => isRun(a) && String(a.activity_id) !== String(activity.activity_id) && getPlanById(a.activity_id)?.planned_type === plan.planned_type).sort((a,b) => a.local_date.localeCompare(b.local_date)).at(-1);
+  const activityMoment = activity.start_local || activity.local_date || '';
+  const prior = (app.data.activities || []).filter(a => isRun(a)
+    && String(a.activity_id) !== String(activity.activity_id)
+    && (a.start_local || a.local_date || '') < activityMoment
+    && getPlanById(a.activity_id)?.planned_type === plan.planned_type)
+    .sort((a,b) => (a.start_local || a.local_date || '').localeCompare(b.start_local || b.local_date || '')).at(-1);
   const comparison = prior ? ` Előző hasonló edzéshez képest: ${duration(prior.duration_min)} → ${duration(activity.duration_min)}, ${formatPace(prior.pace_min_per_km)} → ${formatPace(activity.pace_min_per_km)}/km, pulzus ${fmt(prior.avg_hr_bpm,0)} → ${fmt(activity.avg_hr_bpm,0)} bpm.` : '';
   const metrics = activity.record_metrics || {};
   const mechanics = metrics.ground_contact_time_ms?.median && metrics.step_length_mm?.median ? ` A FIT-mintojen talajérintés ${fmt(metrics.ground_contact_time_ms.median,0)} ms, lépéshossz ${fmt(metrics.step_length_mm.median,0)} mm; ezeket edzések között hasonló tempó és körülmények mellett érdemes értelmezni.` : '';
