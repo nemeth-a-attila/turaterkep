@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a20">
+  <title>Edzésnapló · Futóterv és Garmin elemzés</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#overview" aria-label="Edzésnapló kezdőlap">
+      <span class="brand-mark" aria-hidden="true">↗</span>
+      <span>Edzésnapló<span class="brand-sub">FUTÁS · ÉPÍTKEZÉS</span></span>
+    </a>
+    <nav aria-label="Fő navigáció">
+      <a href="#overview">Áttekintés</a>
+      <a href="#activities">Edzések</a>
+      <a href="#plan">26 hetes terv</a>
+    </nav>
+    <span id="data-range" class="data-range">FIT-adatok betöltése…</span>
+  </header>
+
+  <main>
+    <section id="overview" class="hero section-wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">A következő fél év, lépésről lépésre</p>
+        <h1>Erősebb alap.<br><em>Hosszabb táv.</em></h1>
+        <p class="hero-text">Edzésterv és Garmin FIT adatok egy helyen. A fejlődést a saját alapidődhöz és a fenntartható heti ritmushoz viszonyítjuk.</p>
+        <div class="hero-baseline"><span class="baseline-dot"></span><span>Kiinduló 5 km-es rekord</span><strong>32:23</strong><small>előző: 33:20</small></div>
+      </div>
+      <div class="hero-note">
+        <span class="note-index">01 / IRÁNY</span>
+        <p>Három futónap hetente, fokozatos távnövelés és alkalmanként hosszabb futások. Ha kimarad egy edzés, a következő alkalommal az eredeti terv következő napja jön.</p>
+        <a href="#long-term">Hosszú távú értékelés <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="section-wrap stats-grid" id="stats" aria-label="Összesített edzésadatok"></section>
+
+    <section id="long-term" class="section-wrap overview-grid">
+      <article class="panel trend-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">TERHELÉS · HETI NÉZET</p><h2>Fokozatos építkezés</h2></div>
+          <span class="panel-aside">futókilométer / hét</span>
+        </div>
+        <div id="weekly-chart" class="chart-wrap" role="img" aria-label="Heti futótáv grafikon"></div>
+        <div class="chart-key"><span><i class="key-dot distance"></i>Futótáv</span><span><i class="key-dot average"></i>4 teljes hét átlaga</span></div>
+        <p class="chart-caption">A jövőbeli hetekben nincs tényleges adat. A hét száma a munkafüzet szerinti tervhét.</p>
+      </article>
+      <article class="panel assessment-panel">
+        <div class="panel-heading"><div><p class="eyebrow">HOSSZÚ TÁVÚ ÉRTÉKELÉS</p><h2>Mit mutat eddig a napló?</h2></div><span class="status-pill neutral">KEZDETI MINTA</span></div>
+        <div id="long-term-copy" class="assessment-copy"></div>
+        <div class="assessment-foot"><span class="foot-mark">i</span><p>A futóedzések átlagtempója nem versenyteszt. Az 5 km-es rekord javulását csak összehasonlítható, célzott mérés tudja megerősíteni.</p></div>
+      </article>
+    </section>
+
+    <section id="activities" class="section-wrap activity-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">GARMIN CONNECT · FIT</p><h2>Edzésnapló</h2></div>
+        <label class="select-label">Tevékenység
+          <select id="activity-filter" aria-label="Tevékenység szűrése">
+            <option value="all">Mind</option>
+            <option value="running">Futások</option>
+            <option value="hiking">Túrák és egyéb</option>
+          </select>
+        </label>
+      </div>
+      <div class="workout-layout">
+        <aside class="activity-list panel" aria-label="Tevékenységlista">
+          <div id="activity-list-items"></div>
+        </aside>
+        <article id="activity-detail" class="activity-detail panel" aria-live="polite">
+          <div class="empty-state"><span class="empty-icon">↖</span><h3>Válassz egy edzést</h3><p>A részletes FIT-adatok, az edzéstervvel való összevetés és az útvonal itt jelenik meg.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="plan" class="section-wrap plan-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">2026. NOVEMBER — 2027. MÁJUS</p><h2>A 26 hetes terv</h2></div>
+        <label class="select-label">Mutasd
+          <select id="plan-filter" aria-label="Tervalkalmak szűrése">
+            <option value="all">Minden alkalmat</option>
+            <option value="matched">Garmin-aktivitással</option>
+            <option value="missing">Párosított aktivitás nélkül</option>
+          </select>
+        </label>
+      </div>
+      <div class="panel plan-panel">
+        <div class="plan-table-scroll">
+          <table>
+            <thead><tr><th>HÉT / DÁTUM</th><th>TERV</th><th>GARMIN TELJESÍTÉS</th><th>ÉRTÉKELÉS</th></tr></thead>
+            <tbody id="plan-rows"></tbody>
+          </table>
+        </div>
+        <p class="table-note">A hétvégi szombat–vasárnap áthelyezés megengedett. Más dátumeltérésnél a párosítás csak javaslat, ellenőrizd a részleteket.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-wrap">
+    <span>EDZÉSNAPLÓ · HELYI ELEMZÉS</span>
+    <span>Az adatok a munkatervből és a Garmin FIT fájlokból készültek.</span>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
