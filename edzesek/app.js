@@ -135,7 +135,7 @@ function renderStats() {
     ['FUTÁS', `${runs.length}`, `${hikes.length ? `+ ${hikes.length} túra külön naplózva` : 'rögzített futás'}`],
     ['ÖSSZES FUTÓTÁV', fmt(totalKm, 1), 'km · túrák nélkül'],
     ['LEGHOSSZABB FUTÁS', fmt(longest, 1), 'km · FIT alapján'],
-    ['4 TELJES TERVHÉT ÁTLAGA', avg === null ? '—' : fmt(avg, 1), 'km futás / hét'],
+    ['4 TELJES HÉT ÁTLAGA', avg === null ? '—' : fmt(avg, 1), 'km futás / hét'],
   ];
   document.getElementById('stats').innerHTML = cards.map(([label, value, note]) => `<article class="stat-card"><span class="stat-label">${label}</span><strong class="stat-value">${value}${label === 'FUTÁS' ? '' : label === 'ÖSSZES FUTÓTÁV' || label === 'LEGHOSSZABB FUTÁS' || label.startsWith('4 TELJES') ? `<small>${label === 'ÖSSZES FUTÓTÁV' ? ' km' : label === 'LEGHOSSZABB FUTÁS' ? ' km' : ''}</small>` : ''}</strong><span class="stat-note">${esc(note)}</span></article>`).join('');
 }
@@ -145,6 +145,7 @@ function renderLongTerm() {
   const runs = activities.filter(isRun).sort((a, b) => a.local_date.localeCompare(b.local_date));
   const plans = app.data.plans || [];
   const fullAvg = completedWeekAverage();
+  const totalRunKm = runs.reduce((sum, a) => sum + (number(a.distance_km) || 0), 0);
   const completedWeeks = (app.data.weeks || []).filter(w => number(w.recorded_run_weeks_4w) >= 4);
   const weeksWithThreeRuns = completedWeeks.filter(w => number(w.run_count) >= 3).length;
   const plannedThrough = plans.map(p => p.planned_date).filter(Boolean).sort().at(-1);
@@ -166,8 +167,14 @@ function renderLongTerm() {
   const gctTrend = gctA !== null && gctB !== null ? `A GPS-es futások első két és legutóbbi három edzésének medián talajérintési ideje ${fmt(gctA,0)} → ${fmt(gctB,0)} ms (−${fmt(gctA-gctB,0)} ms); a kb. ${formatPace(avg(early,'pace_min_per_km'))}–${formatPace(avg(recent,'pace_min_per_km'))}/km tempó mellett ez biztató, de még rövid trend.` : 'A talajérintési idő trendjéhez kevés összevethető GPS-es alkalom van.';
   const stepTrend = stepA !== null && stepB !== null ? `A lépéshossz mediánja ${fmt(stepA,0)} → ${fmt(stepB,0)} mm (−${fmt(stepA-stepB,0)} mm), az egyes edzések között viszont ingadozik; ebből még nem látszik stabil változás, és nem cél önmagában a hosszabb lépés.` : 'A lépéshossz trendjének megítéléséhez további összehasonlítható futások kellenek.';
   const hrA = avg(early,'avg_hr_bpm'), hrB = avg(recent,'avg_hr_bpm');
-  const volume = fullAvg !== null ? `Az utolsó négy lezárt tervhét átlaga ${fmt(fullAvg,1)} km/hét volt; ezek közül ${weeksWithThreeRuns} héten rögzült mindhárom futás. A heti mennyiség így a tervezett ritmushoz képest követhető.` : 'A heti mennyiség megítéléséhez még kevés lezárt tervhét áll rendelkezésre.';
-  const html = `<p><strong>Edzői összkép:</strong> ${runs.length} futás szerepel a naplóban. ${volume}</p><p><strong>Állóképesség:</strong> ${longProgress}</p><p><strong>Futómozgás GPS-es mintán:</strong> ${gctTrend} ${stepTrend} A korai és frissebb szabadtéri futások átlagpulzusa ${fmt(hrA,0)} → ${fmt(hrB,0)} bpm (${hrA !== null && hrB !== null ? `${hrB-hrA >= 0 ? '+' : ''}${fmt(hrB-hrA,0)} bpm` : '—'}). A kis eltérés lehet útvonal, fáradtság vagy időjárás hatása; több hasonló könnyű futással érdemes újraértékelni.</p><ul><li>A 32:23-as 5 km-es alaprekordhoz még nincs új, összehasonlítható teszt; edzésátlagból versenyidőt nem becsülök.</li><li>A terv ${plans.length} alkalmas, ${app.data.weeks.length} hétre szól, ${esc(localDate(plannedThrough))}-ig. Kimaradás után folytasd a következő esedékes edzéssel.</li></ul>`;
+  const volume = fullAvg !== null ? `Az utolsó négy lezárt, dátum szerinti héten ${fmt(fullAvg,1)} km volt az átlagos futótáv; ezek közül ${weeksWithThreeRuns} héten rögzült mindhárom futás. A heti mennyiség így a tervezett ritmushoz képest követhető.` : 'A heti mennyiség megítéléséhez még kevés lezárt hét áll rendelkezésre.';
+  const otherCount = activities.length - runs.length;
+  const planWeekCount = Math.max(0, ...plans.map(p => number(p.week) || 0));
+  const firstWeek = app.data.weeks?.[0];
+  const firstRunNote = runs.some(a => a.local_date === '2026-11-03')
+    ? `A november 3-i, 5,66 km-es futópados futás is bekerült: az első dátumblokk futótávja így ${fmt(firstWeek?.run_distance_km,1)} km.`
+    : '';
+  const html = `<p><strong>Edzői összkép:</strong> ${activities.length} Garmin-aktivitás van a naplóban: ${runs.length} futás (${fmt(totalRunKm,1)} km) és ${otherCount} túra vagy más mozgás. ${firstRunNote} ${volume}</p><p><strong>Állóképesség:</strong> ${longProgress}</p><p><strong>Futómozgás GPS-es mintán:</strong> ${gctTrend} ${stepTrend} A korai és frissebb szabadtéri futások átlagpulzusa ${fmt(hrA,0)} → ${fmt(hrB,0)} bpm (${hrA !== null && hrB !== null ? `${hrB-hrA >= 0 ? '+' : ''}${fmt(hrB-hrA,0)} bpm` : '—'}). A november 3-i futópad-edzés a futótávba és a heti mennyiségbe beleszámít, de GPS-es mozgástrendbe nem; az apró eltéréseket útvonal, fáradtság és időjárás is befolyásolja.</p><ul><li>A 32:23-as 5 km-es alaprekordhoz még nincs új, összehasonlítható teszt; edzésátlagból versenyidőt nem becsülök.</li><li>A munkafüzet ${planWeekCount} edzéshétre szól; a betegség miatti egyhetes eltolás a naptári követést ${app.data.weeks.length} dátum szerinti hétre nyújtja, ${esc(localDate(plannedThrough))}-ig. Kimaradás után a következő soron következő tervalkalommal folytasd.</li></ul>`;
   document.getElementById('long-term-copy').innerHTML = html;
 }
 
@@ -250,8 +257,16 @@ function evaluationFor(plan, activity) {
   if (targetMatch) {
     const target = Number(targetMatch[1]);
     const actual = number(activity.duration_min);
-    const delta = Math.round((actual - target) / target * 100);
-    timeNote = `Időtartam: ${duration(actual)} a tervezett ${target} perchez képest (${delta >= 0 ? '+' : ''}${delta}%).`;
+    const warmup = String(plan.plan_note || '').match(/(\d+)\s*[–-]\s*(\d+)\s*perc\s*bemelegít/i);
+    const cooldown = String(plan.plan_note || '').match(/(\d+)\s*[–-]\s*(\d+)\s*perc\s*levezet/i);
+    if (warmup && cooldown) {
+      const lower = target + Number(warmup[1]) + Number(cooldown[1]);
+      const upper = target + Number(warmup[2]) + Number(cooldown[2]);
+      timeNote = `Időtartam: ${duration(actual)}. A ${target} perc főrészhez a terv ${warmup[1]}–${warmup[2]} perc bemelegítést és ${cooldown[1]}–${cooldown[2]} perc levezetést ír (${lower}–${upper} perc összesen); a rögzített idő ebbe a tartományba ${actual >= lower && actual <= upper ? 'beleesik' : 'nem esik bele'}.`;
+    } else {
+      const delta = Math.round((actual - target) / target * 100);
+      timeNote = `Időtartam: ${duration(actual)} a tervezett ${target} perchez képest (${delta >= 0 ? '+' : ''}${delta}%).`;
+    }
   }
   const intervalNote = /\d+\s*[×x]\s*\d+\s*perc/i.test(plan.planned_workout || '') ? ' Az intervallumok végrehajtását az összidő nem igazolja; a körök részletesebb képet adhatnak.' : '';
   const prior = (app.data.activities || []).filter(a => isRun(a) && String(a.activity_id) !== String(activity.activity_id) && getPlanById(a.activity_id)?.planned_type === plan.planned_type).sort((a,b) => a.local_date.localeCompare(b.local_date)).at(-1);
