@@ -148,6 +148,9 @@ select:focus { border-color: var(--lime-dark); }
 .route-panel { margin-top: 18px; }
 .route-meta { color: var(--soft); font-size: 9px; }
 .route-map { height: 390px; border: 1px solid var(--line); border-radius: 12px; background: #dce5df; overflow: hidden; }
+.route-map:fullscreen, .route-map:-webkit-full-screen { width: 100vw !important; height: 100vh !important; border: 0; border-radius: 0; }
+.route-fullscreen-control button { width: 36px; height: 36px; border: 0; color: #233138; background: #fff; font: 24px/1 'DM Sans', sans-serif; cursor: pointer; }
+.route-fullscreen-control button:hover { color: #b72f28; background: #f4f4f4; }
 .leaflet-container { font-family: 'DM Sans', sans-serif; }
 .leaflet-control-layers { border: 1px solid var(--line) !important; border-radius: 9px !important; color: #233138; box-shadow: 0 5px 22px #0003 !important; }
 .leaflet-control-layers-toggle { width: 36px !important; height: 36px !important; }

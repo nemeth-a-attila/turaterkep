@@ -25,7 +25,7 @@ const METRICS = {
   step_length_mm: { label: 'Lépéshossz', unit: 'mm', format: v => `${fmt(v, 0)} mm` },
 };
 
-const app = { data: null, selectedId: null, selectedDetail: null, map: null, routeLayer: null };
+const app = { data: null, selectedId: null, selectedDetail: null, map: null, routeLayer: null, fullscreenListener: null };
 const number = value => {
   if (value === '' || value === null || value === undefined) return null;
   const parsed = Number(value);
@@ -124,22 +124,30 @@ function renderLongTerm() {
   const activities = app.data.activities || [];
   const runs = activities.filter(isRun).sort((a, b) => a.local_date.localeCompare(b.local_date));
   const plans = app.data.plans || [];
-  const runsTotal = runs.reduce((sum, a) => sum + (number(a.distance_km) || 0), 0);
-  const longest = runs.reduce((max, a) => (number(a.distance_km) || 0) > (number(max?.distance_km) || 0) ? a : max, null);
   const fullAvg = completedWeekAverage();
-  const weeksWithThreeRuns = (app.data.weeks || []).filter(w => number(w.run_count) >= 3).length;
+  const completedWeeks = (app.data.weeks || []).filter(w => number(w.recorded_run_weeks_4w) >= 4);
+  const weeksWithThreeRuns = completedWeeks.filter(w => number(w.run_count) >= 3).length;
   const plannedThrough = plans.map(p => p.planned_date).filter(Boolean).sort().at(-1);
-  const start = runs[0];
-  const firstKm = number(start?.distance_km);
-  const longestKm = number(longest?.distance_km);
-  const longGrowth = firstKm && longestKm ? Math.round((longestKm / firstKm - 1) * 100) : null;
-  const trend = runs.length
-    ? `<p><strong>${runs.length} futás és ${(activities.length - runs.length)} egyéb aktivitás</strong> került a naplóba ${esc(localDate(start?.local_date))} óta; ez eddig ${fmt(runsTotal, 1)} km futás. A leghosszabb rögzített futás ${fmt(longestKm, 2)} km volt (${esc(localDate(longest?.local_date))}${longGrowth !== null ? `, ${longGrowth}% hosszabb a legelső rögzített futásnál` : ''}).</p>`
-    : '<p>Még nincs feldolgozott futásadat.</p>';
-  const volume = fullAvg !== null
-    ? `<p>Az utolsó négy lezárt tervhét átlaga <strong>${fmt(fullAvg, 1)} km futás hetente</strong>. ${weeksWithThreeRuns} tervhétben legalább három Garmin-futás szerepel; a túra külön marad a futókilométerektől.</p>`
-    : '<p>Heti trendhez még kevés lezárt hét áll rendelkezésre.</p>';
-  const html = `${trend}${volume}<ul><li>A terv ${plans.length} alkalommal, ${app.data.weeks.length} tervhétre készült; a legutolsó tervezett dátum ${esc(localDate(plannedThrough))}.</li><li>A 32:23-as 5 km-es alaprekordot eddig nem követte külön, összehasonlítható 5 km-es teszt. A hétköznapi edzések tempója önmagában nem versenyidő.</li><li>Kihagyott edzés után a következő soron következő tervalkalommal folytasd; a terv dátumai nem csúsznak tovább.</li></ul>`;
+  const longRuns = runs.filter(a => /hosszú/i.test(getPlanById(a.activity_id)?.planned_type || '') || /hosszú/i.test(getPlanById(a.activity_id)?.planned_workout || ''));
+  const lastLong = longRuns.at(-1), previousLong = longRuns.at(-2);
+  const longProgress = lastLong && previousLong
+    ? `Az utolsó két hosszú futás ${fmt(previousLong.distance_km, 2)} → ${fmt(lastLong.distance_km, 2)} km-re nőtt (${Math.round((number(lastLong.distance_km) / number(previousLong.distance_km) - 1) * 100)}%). Az idő ${duration(previousLong.duration_min)} → ${duration(lastLong.duration_min)}, a tempó ${formatPace(previousLong.pace_min_per_km)} → ${formatPace(lastLong.pace_min_per_km)}/km, az átlagpulzus ${fmt(previousLong.avg_hr_bpm, 0)} → ${fmt(lastLong.avg_hr_bpm, 0)} bpm: jó állóképességi jel, mert a nagyobb táv hasonló tempó és pulzus mellett sikerült.`
+    : 'A hosszú futások fejlődésének megítéléséhez még legalább két összehasonlítható alkalom kell.';
+  const gps = new Set(app.data.route_ids || []);
+  const outdoor = runs.filter(a => gps.has(String(a.activity_id)));
+  const early = outdoor.slice(0, 2), recent = outdoor.slice(-3);
+  const avg = (arr, key) => arr.length ? arr.reduce((s, a) => s + (number(a[key]) || 0), 0) / arr.length : null;
+  const metricMedian = (arr, key) => {
+    const values = arr.map(a => number(a.record_metrics?.[key]?.median)).filter(v => v !== null).sort((a,b) => a-b);
+    return values.length ? values.length % 2 ? values[(values.length-1)/2] : (values[values.length/2-1] + values[values.length/2]) / 2 : null;
+  };
+  const gctA = metricMedian(early, 'ground_contact_time_ms'), gctB = metricMedian(recent, 'ground_contact_time_ms');
+  const stepA = metricMedian(early, 'step_length_mm'), stepB = metricMedian(recent, 'step_length_mm');
+  const gctTrend = gctA !== null && gctB !== null ? `A GPS-es futások első két és legutóbbi három edzésének medián talajérintési ideje ${fmt(gctA,0)} → ${fmt(gctB,0)} ms (−${fmt(gctA-gctB,0)} ms); a kb. ${formatPace(avg(early,'pace_min_per_km'))}–${formatPace(avg(recent,'pace_min_per_km'))}/km tempó mellett ez biztató, de még rövid trend.` : 'A talajérintési idő trendjéhez kevés összevethető GPS-es alkalom van.';
+  const stepTrend = stepA !== null && stepB !== null ? `A lépéshossz mediánja ${fmt(stepA,0)} → ${fmt(stepB,0)} mm (−${fmt(stepA-stepB,0)} mm), az egyes edzések között viszont ingadozik; ebből még nem látszik stabil változás, és nem cél önmagában a hosszabb lépés.` : 'A lépéshossz trendjének megítéléséhez további összehasonlítható futások kellenek.';
+  const hrA = avg(early,'avg_hr_bpm'), hrB = avg(recent,'avg_hr_bpm');
+  const volume = fullAvg !== null ? `Az utolsó négy lezárt tervhét átlaga ${fmt(fullAvg,1)} km/hét volt; ezek közül ${weeksWithThreeRuns} héten rögzült mindhárom futás. A heti mennyiség így a tervezett ritmushoz képest követhető.` : 'A heti mennyiség megítéléséhez még kevés lezárt tervhét áll rendelkezésre.';
+  const html = `<p><strong>Edzői összkép:</strong> ${runs.length} futás szerepel a naplóban. ${volume}</p><p><strong>Állóképesség:</strong> ${longProgress}</p><p><strong>Futómozgás GPS-es mintán:</strong> ${gctTrend} ${stepTrend} A korai és frissebb szabadtéri futások átlagpulzusa ${fmt(hrA,0)} → ${fmt(hrB,0)} bpm (${hrA !== null && hrB !== null ? `${hrB-hrA >= 0 ? '+' : ''}${fmt(hrB-hrA,0)} bpm` : '—'}). A kis eltérés lehet útvonal, fáradtság vagy időjárás hatása; több hasonló könnyű futással érdemes újraértékelni.</p><ul><li>A 32:23-as 5 km-es alaprekordhoz még nincs új, összehasonlítható teszt; edzésátlagból versenyidőt nem becsülök.</li><li>A terv ${plans.length} alkalmas, ${app.data.weeks.length} hétre szól, ${esc(localDate(plannedThrough))}-ig. Kimaradás után folytasd a következő esedékes edzéssel.</li></ul>`;
   document.getElementById('long-term-copy').innerHTML = html;
 }
 
@@ -211,24 +219,27 @@ async function selectActivity(id, updateList = true) {
 
 function evaluationFor(plan, activity) {
   if (!plan) return { label: 'NINCS TERVPÁR', text: 'Ehhez a tevékenységhez nem találtam kapcsolódó tervsort.' };
-  const dateNote = plan.date_match === 'hétvégi áthelyezés' ? `A hétvégi alkalom ${esc(localDate(activity.local_date))}-án, a tervezett ${esc(localDate(plan.planned_date))} helyett valósult meg.` : '';
+  const dateNote = plan.date_match === 'hétvégi áthelyezés' ? `A hétvégi alkalom a tervezetthez képest másik napon valósult meg (${esc(localDate(activity.local_date))}).` : '';
   if (!isRun(activity)) {
     const activityName = sportLabel(activity).toLowerCase();
-    return { label: 'MÁS JELLEGŰ', text: `<strong>${esc(plan.planned_type)}:</strong> a terv ${esc(plan.planned_workout)} volt, helyette ${fmt(activity.distance_km, 2)} km-es ${esc(activityName)} került rögzítésre (${duration(activity.duration_min)}). Ez más mozgásforma; a futóedzés teljesítését nem igazolja. ${dateNote} ${plan.existing_outcome ? `Excel-megjegyzés: „${esc(plan.existing_outcome)}”.` : ''}` };
+    return { label: 'HELYETTESÍTŐ MOZGÁS', text: `<strong>${esc(plan.planned_type)} helyett:</strong> ${fmt(activity.distance_km, 2)} km-es ${esc(activityName)} (${duration(activity.duration_min)}). Ez értékes általános állóképességi mozgás, de a tervezett futóedzés specifikus terhelését nem váltja ki. ${dateNote} ${plan.existing_outcome ? `A napló szerint: „${esc(plan.existing_outcome)}”.` : ''}` };
   }
-  const matchNote = dateNote || 'Az aktivitás a tervezett napon szerepel.';
+  const matchNote = dateNote || 'A terv szerinti alkalom rögzült.';
   const targetMatch = String(plan.planned_workout || '').match(/(\d{2,3})\s*perc/i);
-  let timeNote = 'A FIT az összesített időt, távot és intenzitásmutatókat rögzíti.';
+  let timeNote = 'A FIT összesített adatokat ad; a tervezett résztávok teljesülése a körökből ellenőrizhető.';
   if (targetMatch) {
     const target = Number(targetMatch[1]);
     const actual = number(activity.duration_min);
     const delta = Math.round((actual - target) / target * 100);
-    if (Math.abs(delta) <= 15) timeNote = `Az időtartam ${duration(actual)}, a tervben ${target} perc szerepelt (${delta >= 0 ? '+' : ''}${delta}% eltérés).`;
-    else timeNote = `Az időtartam ${duration(actual)}, a tervben ${target} perc szerepelt (${delta >= 0 ? '+' : ''}${delta}%).`;
+    timeNote = `Időtartam: ${duration(actual)} a tervezett ${target} perchez képest (${delta >= 0 ? '+' : ''}${delta}%).`;
   }
-  const intervalNote = /\d+\s*[×x]\s*\d+\s*perc/i.test(plan.planned_workout || '') ? ' A gyors és lassú szakaszok pontos teljesülését csak az összesített FIT-adatokból nem lehet ellenőrizni.' : '';
-  const excelNote = plan.existing_outcome ? `A munkafüzet megjegyzése: „${esc(plan.existing_outcome)}”.` : '';
-  return { label: 'FUTÁS · TERVPÁR', text: `<strong>${esc(plan.planned_type)}:</strong> ${esc(plan.planned_workout)}. ${timeNote} ${matchNote}${intervalNote} ${excelNote}` };
+  const intervalNote = /\d+\s*[×x]\s*\d+\s*perc/i.test(plan.planned_workout || '') ? ' Az intervallumok végrehajtását az összidő nem igazolja; a körök részletesebb képet adhatnak.' : '';
+  const prior = (app.data.activities || []).filter(a => isRun(a) && String(a.activity_id) !== String(activity.activity_id) && getPlanById(a.activity_id)?.planned_type === plan.planned_type).sort((a,b) => a.local_date.localeCompare(b.local_date)).at(-1);
+  const comparison = prior ? ` Előző hasonló edzéshez képest: ${duration(prior.duration_min)} → ${duration(activity.duration_min)}, ${formatPace(prior.pace_min_per_km)} → ${formatPace(activity.pace_min_per_km)}/km, pulzus ${fmt(prior.avg_hr_bpm,0)} → ${fmt(activity.avg_hr_bpm,0)} bpm.` : '';
+  const metrics = activity.record_metrics || {};
+  const mechanics = metrics.ground_contact_time_ms?.median && metrics.step_length_mm?.median ? ` A FIT-mintojen talajérintés ${fmt(metrics.ground_contact_time_ms.median,0)} ms, lépéshossz ${fmt(metrics.step_length_mm.median,0)} mm; ezeket edzések között hasonló tempó és körülmények mellett érdemes értelmezni.` : '';
+  const excelNote = plan.existing_outcome ? `Excel: „${esc(plan.existing_outcome)}”.` : '';
+  return { label: 'EDZŐI ÉRTÉKELÉS', text: `<strong>${esc(plan.planned_type)} · ${esc(plan.planned_workout)}.</strong> ${timeNote} ${matchNote}${comparison}${mechanics}${intervalNote} ${excelNote}` };
 }
 
 function renderActivityDetail(activity, detail) {
@@ -320,12 +331,46 @@ function drawMetricChart(records, key) {
 function renderMap(activityId) {
   const element = document.getElementById('route-map');
   if (!element || !window.L) return;
+  if (app.fullscreenListener) document.removeEventListener('fullscreenchange', app.fullscreenListener);
   if (app.map) { app.map.remove(); app.map = null; }
   const map = L.map(element, { zoomControl: true, scrollWheelZoom: false });
   const bases = Object.fromEntries(Object.entries(BASE_LAYERS).map(([name, factory]) => [name, factory()]));
   const overlays = Object.fromEntries(Object.entries(OVERLAY_LAYERS).map(([name, factory]) => [name, factory()]));
   bases['Freemap Outdoor'].addTo(map);
   L.control.layers(bases, overlays, { collapsed: true, position: 'topright' }).addTo(map);
+  const fullscreenControl = L.control({ position: 'bottomleft' });
+  fullscreenControl.onAdd = () => {
+    const container = L.DomUtil.create('div', 'leaflet-bar route-fullscreen-control');
+    const button = L.DomUtil.create('button', '', container);
+    button.type = 'button';
+    button.setAttribute('aria-label', 'Térkép teljes képernyőre');
+    button.title = 'Teljes képernyő';
+    button.innerHTML = '⛶';
+    L.DomEvent.disableClickPropagation(container);
+    L.DomEvent.on(button, 'click', async event => {
+      L.DomEvent.stop(event);
+      try {
+        if (document.fullscreenElement === element) await document.exitFullscreen();
+        else await element.requestFullscreen();
+      } catch (error) {
+        button.title = 'A teljes képernyő nem érhető el ebben a böngészőben';
+        button.setAttribute('aria-label', button.title);
+      }
+    });
+    return container;
+  };
+  fullscreenControl.addTo(map);
+  app.fullscreenListener = () => {
+    const button = element.querySelector('.route-fullscreen-control button');
+    const active = document.fullscreenElement === element;
+    if (button) {
+      button.innerHTML = active ? '×' : '⛶';
+      button.title = active ? 'Kilépés a teljes képernyőből' : 'Teljes képernyő';
+      button.setAttribute('aria-label', button.title);
+    }
+    window.setTimeout(() => map.invalidateSize(), 120);
+  };
+  document.addEventListener('fullscreenchange', app.fullscreenListener);
   app.map = map;
   fetch(`./gpx/${encodeURIComponent(activityId)}.gpx`, { cache: 'no-store' }).then(response => {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -336,7 +381,7 @@ function renderMap(activityId) {
     if (xml.querySelector('parsererror')) throw new Error('Hibás GPX XML');
     const points = Array.from(xml.getElementsByTagNameNS('*', 'trkpt')).map(node => [Number(node.getAttribute('lat')), Number(node.getAttribute('lon'))]).filter(([lat, lon]) => Number.isFinite(lat) && Number.isFinite(lon));
     if (!points.length) throw new Error('Nincs megjeleníthető GPS-pont');
-    app.routeLayer = L.polyline(points, { color: '#b8e965', weight: 5, opacity: .94, lineCap: 'round', lineJoin: 'round' }).addTo(map);
+    app.routeLayer = L.polyline(points, { color: '#e34235', weight: 5, opacity: .96, lineCap: 'round', lineJoin: 'round' }).addTo(map);
     L.circleMarker(points[0], { radius: 6, color: '#fff', weight: 2, fillColor: '#38a273', fillOpacity: 1 }).bindTooltip('Rajt').addTo(map);
     L.circleMarker(points.at(-1), { radius: 6, color: '#fff', weight: 2, fillColor: '#d06d60', fillOpacity: 1 }).bindTooltip('Cél').addTo(map);
     map.fitBounds(app.routeLayer.getBounds(), { padding: [22, 22] });
