@@ -246,7 +246,9 @@ async function selectActivity(id, updateList = true) {
 
 function evaluationFor(plan, activity) {
   if (!plan) return { label: 'NINCS TERVPÁR', text: 'Ehhez a tevékenységhez nem találtam kapcsolódó tervsort.' };
-  const dateNote = plan.date_match === 'hétvégi áthelyezés' ? `A hétvégi alkalom a tervezetthez képest másik napon valósult meg (${esc(localDate(activity.local_date))}).` : '';
+  const dateNote = plan.date_match === 'egy nappal később'
+    ? `A tervezett alkalom egy nappal később valósult meg (FIT-dátum: ${esc(localDate(activity.local_date))}).`
+    : plan.date_match === 'hétvégi áthelyezés' ? `A hétvégi alkalom a tervezetthez képest másik napon valósult meg (${esc(localDate(activity.local_date))}).` : '';
   if (!isRun(activity)) {
     const activityName = sportLabel(activity).toLowerCase();
     return { label: 'HELYETTESÍTŐ MOZGÁS', text: `<strong>${esc(plan.planned_type)} helyett:</strong> ${fmt(activity.distance_km, 2)} km-es ${esc(activityName)} (${duration(activity.duration_min)}). Ez értékes általános állóképességi mozgás, de a tervezett futóedzés specifikus terhelését nem váltja ki. ${dateNote} ${plan.existing_outcome ? `A napló szerint: „${esc(plan.existing_outcome)}”.` : ''}` };
@@ -279,7 +281,8 @@ function evaluationFor(plan, activity) {
   const metrics = activity.record_metrics || {};
   const mechanics = metrics.ground_contact_time_ms?.median && metrics.step_length_mm?.median ? ` A FIT-mintojen talajérintés ${fmt(metrics.ground_contact_time_ms.median,0)} ms, lépéshossz ${fmt(metrics.step_length_mm.median,0)} mm; ezeket edzések között hasonló tempó és körülmények mellett érdemes értelmezni.` : '';
   const excelNote = plan.existing_outcome ? `Excel: „${esc(plan.existing_outcome)}”.` : '';
-  return { label: 'EDZŐI ÉRTÉKELÉS', text: `<strong>${esc(plan.planned_type)} · ${esc(plan.planned_workout)}.</strong> ${timeNote} ${matchNote}${comparison}${mechanics}${intervalNote} ${excelNote}` };
+  const coachNote = activity.coach_assessment ? `<br><strong>Edzői megjegyzés:</strong> ${esc(activity.coach_assessment)}` : '';
+  return { label: activity.coach_status || 'EDZŐI ÉRTÉKELÉS', text: `<strong>${esc(plan.planned_type)} · ${esc(plan.planned_workout)}.</strong> ${timeNote} ${matchNote}${comparison}${mechanics}${intervalNote} ${excelNote}${coachNote}` };
 }
 
 function renderActivityDetail(activity, detail) {
@@ -454,7 +457,7 @@ function assessmentPlanRow(plan, activity) {
     return { pill: future ? 'TERVEZETT' : 'NINCS PÁR', text: future ? `Még nincs Garmin-adat ehhez a dátumhoz. ${note}` : `${note} Ez önmagában nem bizonyít kihagyást; lehet másik napra mentett vagy külső körülmény miatt elmaradt alkalom.` };
   }
   const evaluation = evaluationFor(plan, activity);
-  return { pill: isRun(activity) ? 'FUTÁS PÁROSÍTVA' : 'HELYETTESÍTŐ MOZGÁS', text: evaluation.text };
+  return { pill: activity.coach_status || (isRun(activity) ? 'FUTÁS PÁROSÍTVA' : 'HELYETTESÍTŐ MOZGÁS'), text: evaluation.text };
 }
 
 function renderPlan() {
@@ -471,7 +474,8 @@ function renderPlan() {
     const actual = activity ? `<strong>${esc(sportLabel(activity))} · ${km(activity.distance_km)}</strong><span>${esc(localDate(activity.local_date))} · ${duration(activity.duration_min)} · ${formatPace(activity.pace_min_per_km)}/km</span><button class="text-button activity-link" data-activity-id="${esc(activity.activity_id)}" type="button">Megnyitás</button>` : '<span>—</span>';
     const fullWorkout = `${plan.planned_workout || ''}${plan.plan_note ? `\n\nMegjegyzés: ${plan.plan_note}` : ''}${plan.existing_completion ? `\n\nExcel teljesítve mező: ${plan.existing_completion}` : ''}`;
     const outcome = plan.existing_outcome ? ` · Excel: ${plan.existing_outcome}` : '';
-    return `<tr><td class="plan-date">${esc(localDate(plan.planned_date))}<small>${esc(plan.week)}. tervhét · ${esc(plan.planned_day || '')}</small></td><td class="plan-workout"><strong>${esc(plan.planned_type || 'Edzés')}</strong><span>${esc(plan.planned_workout || '')}</span><details><summary>Teljes terv és megjegyzések</summary><p>${esc(fullWorkout).replaceAll('\n', '<br>')}</p></details></td><td class="plan-actual">${actual}</td><td class="plan-evaluation"><span class="status-pill ${activity && !isRun(activity) ? 'neutral' : ''}">${esc(assessment.pill)}</span><p>${assessment.text}${esc(outcome)}</p></td></tr>`;
+    const neutralPill = activity && (!isRun(activity) || String(assessment.pill).includes('RÉSZBEN')) ? 'neutral' : '';
+    return `<tr><td class="plan-date">${esc(localDate(plan.planned_date))}<small>${esc(plan.week)}. tervhét · ${esc(plan.planned_day || '')}</small></td><td class="plan-workout"><strong>${esc(plan.planned_type || 'Edzés')}</strong><span>${esc(plan.planned_workout || '')}</span><details><summary>Teljes terv és megjegyzések</summary><p>${esc(fullWorkout).replaceAll('\n', '<br>')}</p></details></td><td class="plan-actual">${actual}</td><td class="plan-evaluation"><span class="status-pill ${neutralPill}">${esc(assessment.pill)}</span><p>${assessment.text}${esc(outcome)}</p></td></tr>`;
   }).join('');
   document.querySelectorAll('.activity-link').forEach(button => button.addEventListener('click', () => {
     document.getElementById('activity-filter').value = 'all';
