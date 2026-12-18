@@ -87,6 +87,7 @@ h2 { margin: 0; font: 600 23px Manrope, sans-serif; letter-spacing: -.035em; }
 .chart-key span { display: flex; align-items: center; gap: 7px; }
 .key-dot { width: 8px; height: 8px; border-radius: 2px; background: var(--lime); }
 .key-dot.average { border-radius: 50%; background: var(--orange); }
+.weekly-bar { fill: var(--lime); }
 .chart-caption { margin: 11px 0 0; color: var(--soft); font-size: 9px; }
 .status-pill { padding: 6px 9px; border: 1px solid rgba(200, 237, 118, .28); border-radius: 99px; color: var(--lime); font: 9px 'DM Mono', monospace; letter-spacing: .06em; white-space: nowrap; }
 .status-pill.neutral { color: var(--orange); border-color: rgba(234, 166, 106, .28); }

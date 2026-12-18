@@ -376,7 +376,7 @@ function renderMap(activityId) {
   if (!element || !window.L) return;
   if (app.fullscreenListener) document.removeEventListener('fullscreenchange', app.fullscreenListener);
   if (app.map) { app.map.remove(); app.map = null; }
-  const map = L.map(element, { zoomControl: true, scrollWheelZoom: false });
+  const map = L.map(element, { zoomControl: true, scrollWheelZoom: true });
   const bases = Object.fromEntries(Object.entries(BASE_LAYERS).map(([name, factory]) => [name, factory()]));
   const overlays = Object.fromEntries(Object.entries(OVERLAY_LAYERS).map(([name, factory]) => [name, factory()]));
   bases['Freemap Outdoor'].addTo(map);
