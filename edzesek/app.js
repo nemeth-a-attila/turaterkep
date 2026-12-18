@@ -179,7 +179,9 @@ function renderLongTerm() {
 }
 
 function renderWeeklyChart() {
-  const rows = app.data.weeks || [];
+  const now = new Date();
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const rows = (app.data.weeks || []).filter(week => week.week_start <= today);
   const width = 780, height = 220, left = 40, right = 12, top = 14, bottom = 31;
   const chartH = height - top - bottom, chartW = width - left - right;
   const maxKm = Math.max(20, ...rows.map(w => number(w.run_distance_km) || 0));
@@ -190,22 +192,14 @@ function renderWeeklyChart() {
   for (let tick = 0; tick <= maxKm; tick += 5) {
     parts.push(`<line x1="${left}" x2="${width - right}" y1="${y(tick)}" y2="${y(tick)}" class="chart-gridline"/><text x="${left - 8}" y="${y(tick) + 3}" text-anchor="end" class="chart-axis-label">${tick}</text>`);
   }
-  const avgPoints = [];
   rows.forEach((week, index) => {
     const kmValue = number(week.run_distance_km) || 0;
     const x = left + index * step + (step - barW) / 2;
     const h = (kmValue / maxKm) * chartH;
     parts.push(`<rect x="${x.toFixed(1)}" y="${y(kmValue).toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(1, h).toFixed(1)}" rx="3" class="weekly-bar"><title>${esc(week.plan_week)}. tervhét · ${fmt(kmValue, 1)} km · ${esc(week.run_count)} futás / ${esc(week.planned_sessions)} tervezett alkalom</title></rect>`);
-    if (number(week.mean_weekly_distance_4w_km) !== null) {
-      avgPoints.push([left + index * step + step / 2, y(number(week.mean_weekly_distance_4w_km))]);
-    }
     if (index % 2 === 0 || index === rows.length - 1) parts.push(`<text x="${(left + index * step + step / 2).toFixed(1)}" y="${height - 8}" text-anchor="middle" class="chart-axis-label">${esc(week.plan_week)}</text>`);
   });
-  if (avgPoints.length) {
-    parts.push(`<polyline points="${avgPoints.map(([x, yy]) => `${x.toFixed(1)},${yy.toFixed(1)}`).join(' ')}" fill="none" stroke="#eaa66a" stroke-width="2" stroke-linejoin="round"/>`);
-    avgPoints.forEach(([x, yy]) => parts.push(`<circle cx="${x}" cy="${yy}" r="3" fill="#eaa66a"/>`));
-  }
-  document.getElementById('weekly-chart').innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Heti futótáv és négyhetes átlag">${parts.join('')}</svg>`;
+  document.getElementById('weekly-chart').innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Heti futótáv a jelenlegi hétig">${parts.join('')}</svg>`;
 }
 
 function renderActivityList(keepSelection = false) {
