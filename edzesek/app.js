@@ -150,6 +150,10 @@ function renderLongTerm() {
   const weeksWithThreeRuns = completedWeeks.filter(w => number(w.run_count) >= 3).length;
   const plannedThrough = plans.map(p => p.planned_date).filter(Boolean).sort().at(-1);
   const longRuns = runs.filter(a => /hosszú/i.test(getPlanById(a.activity_id)?.planned_type || '') || /hosszú/i.test(getPlanById(a.activity_id)?.planned_workout || ''));
+  const missedPlans = plans.filter(plan => /kimaradt/i.test(plan.existing_outcome || ''));
+  const missedNote = missedPlans.length
+    ? `A tervnapló szerint ${missedPlans.map(plan => `${localDate(plan.planned_date)}-i ${plan.planned_type?.toLowerCase() || 'edzés'} (${plan.planned_workout}) kimaradt: ${plan.existing_outcome}`).join('; ')}. A kimaradt hosszú futást nem kell a következő hétre bepótolni; a következő soron következő tervalkalommal folytasd.`
+    : '';
   const lastLong = longRuns.at(-1), previousLong = longRuns.at(-2);
   const longProgress = lastLong && previousLong
     ? `Az utolsó két hosszú futás ${fmt(previousLong.distance_km, 2)} → ${fmt(lastLong.distance_km, 2)} km-re nőtt (${Math.round((number(lastLong.distance_km) / number(previousLong.distance_km) - 1) * 100)}%). Az idő ${duration(previousLong.duration_min)} → ${duration(lastLong.duration_min)}, a tempó ${formatPace(previousLong.pace_min_per_km)} → ${formatPace(lastLong.pace_min_per_km)}/km, az átlagpulzus ${fmt(previousLong.avg_hr_bpm, 0)} → ${fmt(lastLong.avg_hr_bpm, 0)} bpm: jó állóképességi jel, mert a nagyobb táv hasonló tempó és pulzus mellett sikerült.`
@@ -174,7 +178,7 @@ function renderLongTerm() {
   const firstRunNote = runs.some(a => a.local_date === '2026-11-03')
     ? `A november 3-i, 5,66 km-es futópados futás is bekerült: az első dátumblokk futótávja így ${fmt(firstWeek?.run_distance_km,1)} km.`
     : '';
-  const html = `<p><strong>Edzői összkép:</strong> ${activities.length} Garmin-aktivitás van a naplóban: ${runs.length} futás (${fmt(totalRunKm,1)} km) és ${otherCount} túra vagy más mozgás. ${firstRunNote} ${volume}</p><p><strong>Állóképesség:</strong> ${longProgress}</p><p><strong>Futómozgás GPS-es mintán:</strong> ${gctTrend} ${stepTrend} A korai és frissebb szabadtéri futások átlagpulzusa ${fmt(hrA,0)} → ${fmt(hrB,0)} bpm (${hrA !== null && hrB !== null ? `${hrB-hrA >= 0 ? '+' : ''}${fmt(hrB-hrA,0)} bpm` : '—'}). A november 3-i futópad-edzés a futótávba és a heti mennyiségbe beleszámít, de GPS-es mozgástrendbe nem; az apró eltéréseket útvonal, fáradtság és időjárás is befolyásolja.</p><ul><li>A 32:23-as 5 km-es alaprekordhoz még nincs új, összehasonlítható teszt; edzésátlagból versenyidőt nem becsülök.</li><li>A munkafüzet ${planWeekCount} edzéshétre szól; a betegség miatti egyhetes eltolás a naptári követést ${app.data.weeks.length} dátum szerinti hétre nyújtja, ${esc(localDate(plannedThrough))}-ig. Kimaradás után a következő soron következő tervalkalommal folytasd.</li></ul>`;
+  const html = `<p><strong>Edzői összkép:</strong> ${activities.length} Garmin-aktivitás van a naplóban: ${runs.length} futás (${fmt(totalRunKm,1)} km) és ${otherCount} túra vagy más mozgás. ${firstRunNote} ${volume}</p><p><strong>Állóképesség:</strong> ${longProgress}</p>${missedNote ? `<p><strong>Kimaradt terv:</strong> ${esc(missedNote)}</p>` : ''}<p><strong>Futómozgás GPS-es mintán:</strong> ${gctTrend} ${stepTrend} A korai és frissebb szabadtéri futások átlagpulzusa ${fmt(hrA,0)} → ${fmt(hrB,0)} bpm (${hrA !== null && hrB !== null ? `${hrB-hrA >= 0 ? '+' : ''}${fmt(hrB-hrA,0)} bpm` : '—'}). A november 3-i futópad-edzés a futótávba és a heti mennyiségbe beleszámít, de GPS-es mozgástrendbe nem; az apró eltéréseket útvonal, fáradtság és időjárás is befolyásolja.</p><ul><li>A 32:23-as 5 km-es alaprekordhoz még nincs új, összehasonlítható teszt; edzésátlagból versenyidőt nem becsülök.</li><li>A munkafüzet ${planWeekCount} edzéshétre szól; a betegség miatti egyhetes eltolás a naptári követést ${app.data.weeks.length} dátum szerinti hétre nyújtja, ${esc(localDate(plannedThrough))}-ig. Kimaradás után a következő soron következő tervalkalommal folytasd.</li></ul>`;
   document.getElementById('long-term-copy').innerHTML = html;
 }
 
@@ -456,6 +460,9 @@ function assessmentPlanRow(plan, activity) {
   if (!activity) {
     const note = plan.existing_outcome ? `Excel-megjegyzés: ${esc(plan.existing_outcome)}.` : 'Nincs hozzá párosított Garmin-aktivitás.';
     const future = plan.planned_date >= (app.data.meta.generated_at || '').slice(0, 10);
+    if (/kimaradt/i.test(plan.existing_outcome || '')) {
+      return { pill: 'KIMARADT', text: `${note} Az elmaradt hosszú futást ne próbáld bepótolni; a következő soron következő tervalkalommal folytasd.` };
+    }
     return { pill: future ? 'TERVEZETT' : 'NINCS PÁR', text: future ? `Még nincs Garmin-adat ehhez a dátumhoz. ${note}` : `${note} Ez önmagában nem bizonyít kihagyást; lehet másik napra mentett vagy külső körülmény miatt elmaradt alkalom.` };
   }
   const evaluation = evaluationFor(plan, activity);
