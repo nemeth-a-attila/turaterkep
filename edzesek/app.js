@@ -273,11 +273,16 @@ function evaluationFor(plan, activity) {
       const upper = target + Number(warmup[2]) + Number(cooldown[2]);
       timeNote = `Időtartam: ${duration(actual)}. A ${target} perc főrészhez a terv ${warmup[1]}–${warmup[2]} perc bemelegítést és ${cooldown[1]}–${cooldown[2]} perc levezetést ír (${lower}–${upper} perc összesen); a rögzített idő ebbe a tartományba ${actual >= lower && actual <= upper ? 'beleesik' : 'nem esik bele'}.`;
     } else {
-      const delta = Math.round((actual - target) / target * 100);
-      timeNote = `Időtartam: ${duration(actual)} a tervezett ${target} perchez képest (${delta >= 0 ? '+' : ''}${delta}%).`;
+      const difference = actual - target;
+      const delta = Math.round(difference / target * 100);
+      const closeToTarget = Math.abs(difference) <= Math.max(3, target * .08);
+      const adherence = closeToTarget ? 'időtartamban közel van a tervhez' : difference > 0 ? 'hosszabb a tervezettnél' : 'rövidebb a tervezettnél';
+      timeNote = `Időtartam: ${duration(actual)} a tervezett ${target} perchez képest (${delta >= 0 ? '+' : ''}${delta}%); ${adherence}.`;
     }
   }
-  const intervalNote = /\d+\s*[×x]\s*\d+\s*perc/i.test(plan.planned_workout || '') ? ' Az intervallumok végrehajtását az összidő nem igazolja; a körök részletesebb képet adhatnak.' : '';
+  const intervalNote = /\d+\s*[×x]\s*\d+\s*perc/i.test(plan.planned_workout || '') && !activity.coach_assessment
+    ? ' Az ismétlések egyezését a FIT másodpercenkénti sebesség- és távolság-idősorából lehet vizsgálni.'
+    : '';
   const activityMoment = activity.start_local || activity.local_date || '';
   const prior = (app.data.activities || []).filter(a => isRun(a)
     && String(a.activity_id) !== String(activity.activity_id)
