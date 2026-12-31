@@ -233,7 +233,7 @@ select:focus { border-color: var(--lime-dark); }
   .select-label select { min-width: 130px; max-width: 155px; }
   .workout-layout { grid-template-columns: 1fr; gap: 11px; }
   .activity-list { position: static; max-height: 238px; display: flex; padding: 6px; overflow-x: auto; overflow-y: hidden; }
-  #activity-list-items { display: flex; gap: 3px; }
+  #activity-list-items, #reference-list-items { display: flex; gap: 3px; }
   .activity-item { flex: 0 0 176px; min-height: 83px; }
   .activity-detail { min-height: 390px; padding: 17px 14px; }
   .detail-top { flex-direction: column; gap: 11px; }

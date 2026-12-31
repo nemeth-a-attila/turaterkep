@@ -25,7 +25,10 @@ const METRICS = {
   step_length_mm: { label: 'Lépéshossz', unit: 'mm', format: v => `${fmt(v, 0)} mm` },
 };
 
-const app = { data: null, selectedId: null, selectedDetail: null, map: null, routeLayer: null, fullscreenListener: null };
+const app = { data: null, selectedId: null, selectedDetail: null, map: null, routeLayer: null, fullscreenListener: null,
+  reference: { selectedId: null, map: null, routeLayer: null, fullscreenListener: null } };
+const viewId = (scope, id) => scope === 'reference' ? (id === 'activity-detail' ? 'reference-detail' : `reference-${id}`) : id;
+const viewState = scope => scope === 'reference' ? app.reference : app;
 const number = value => {
   if (value === '' || value === null || value === undefined) return null;
   const parsed = Number(value);
@@ -84,9 +87,42 @@ function initialize() {
   renderLongTerm();
   renderWeeklyChart();
   renderActivityList();
+  renderReferenceList();
   renderPlan();
   document.getElementById('activity-filter').addEventListener('change', () => renderActivityList(true));
   document.getElementById('plan-filter').addEventListener('change', renderPlan);
+}
+
+function renderReferenceList() {
+  const references = [...(app.data.reference_runs || [])].sort((a, b) => b.local_date.localeCompare(a.local_date));
+  const list = document.getElementById('reference-list-items');
+  if (!references.length) {
+    list.innerHTML = '<p class="table-note">Nincs rögzített referenciafutás.</p>';
+    document.getElementById('reference-detail').innerHTML = '<div class="empty-state"><h3>Nincs referenciafutás</h3></div>';
+    return;
+  }
+  list.innerHTML = references.map(run => `<button class="activity-item reference-item" type="button" data-reference-id="${esc(run.activity_id)}"><span class="activity-item-top"><span class="activity-item-date">${esc(localDate(run.local_date))}</span><span class="activity-type">${esc(run.label)}</span></span><span class="activity-item-sub"><b>${duration(number(run.duration_s) / 60)}</b><span>${fmt(number(run.distance_m) / 1000, 0)} km</span><span>${formatPace(run.pace_min_per_km)}/km</span></span></button>`).join('');
+  list.querySelectorAll('.reference-item').forEach(button => button.addEventListener('click', () => selectReference(button.dataset.referenceId)));
+  selectReference(references[0].activity_id);
+}
+
+async function selectReference(id) {
+  const state = app.reference;
+  state.selectedId = String(id);
+  document.querySelectorAll('.reference-item').forEach(button => button.classList.toggle('selected', button.dataset.referenceId === state.selectedId));
+  const reference = (app.data.reference_runs || []).find(run => String(run.activity_id) === state.selectedId);
+  const detailEl = document.getElementById('reference-detail');
+  if (!reference?.activity) return;
+  detailEl.innerHTML = '<div class="empty-state"><h3>FIT-adatok betöltése</h3></div>';
+  try {
+    const response = await fetch(`./data/details/${encodeURIComponent(id)}.json`, { cache: 'no-store' });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const detail = await response.json();
+    if (state.selectedId !== String(id)) return;
+    renderActivityDetail(reference.activity, detail, 'reference');
+  } catch (error) {
+    if (state.selectedId === String(id)) detailEl.innerHTML = `<div class="error-banner">A referencia részletei nem tölthetők be. ${esc(error.message)}</div>`;
+  }
 }
 
 function getPlanById(id) {
@@ -305,10 +341,14 @@ function evaluationFor(plan, activity) {
   return { label: activity.coach_status || 'EDZŐI ÉRTÉKELÉS', text: `<strong>${esc(plan.planned_type)} · ${esc(plan.planned_workout)}.</strong> ${timeNote} ${matchNote}${comparison}${mechanics}${intervalNote} ${excelNote}${coachNote}` };
 }
 
-function renderActivityDetail(activity, detail) {
+function renderActivityDetail(activity, detail, scope = 'training') {
+  const state = viewState(scope);
+  if (state.fullscreenListener) document.removeEventListener('fullscreenchange', state.fullscreenListener);
+  if (state.map) { state.map.remove(); state.map = null; }
   const plan = getPlanById(activity.activity_id);
-  const evaluation = evaluationFor(plan, activity);
-  const routeAvailable = (app.data.route_ids || []).includes(String(activity.activity_id));
+  const reference = scope === 'reference' ? (app.data.reference_runs || []).find(run => String(run.activity_id) === String(activity.activity_id)) : null;
+  const evaluation = reference ? { label: 'REFERENCIAFUTÁS', text: `Az ${esc(reference.label)} legjobb ${fmt(number(reference.distance_m) / 1000, 0)} km-es részideje ${duration(number(reference.duration_s) / 60)}, átlagtempója ${formatPace(reference.pace_min_per_km)}/km.` } : evaluationFor(plan, activity);
+  const routeAvailable = (scope === 'reference' ? app.data.reference_route_ids || [] : app.data.route_ids || []).includes(String(activity.activity_id));
   const summaryMetrics = [
     ['IDŐTARTAM', duration(activity.duration_min), ''],
     ['TÁV', fmt(activity.distance_km, 2), 'km'],
@@ -327,35 +367,36 @@ function renderActivityDetail(activity, detail) {
   ].filter(([, value]) => value !== '—');
   const availableMetrics = Object.entries(METRICS).filter(([key, config]) => detail.records.some(row => number(config.value ? config.value(row) : row[key]) !== null));
   const actions = [
+    `<a class="text-button" href="https://connect.garmin.com/app/activity/${encodeURIComponent(activity.activity_id)}" target="_blank" rel="noopener noreferrer">Garmin Connect ↗</a>`,
     routeAvailable ? `<a class="text-button" href="./gpx/${encodeURIComponent(activity.activity_id)}.gpx" download="${esc(activity.activity_id)}.gpx">↓ GPX letöltése</a>` : '',
-    '<button class="text-button" id="export-csv" type="button">↓ Rekordok CSV</button>',
+    `<button class="text-button" id="${viewId(scope, 'export-csv')}" type="button">↓ Rekordok CSV</button>`,
   ].filter(Boolean).join('');
   const planDisplay = plan ? `<span class="detail-date">Terv: ${esc(plan.planned_type)} · ${esc(localDate(plan.planned_date))}</span>` : '';
   const laps = detail.laps || [];
-  document.getElementById('activity-detail').innerHTML = `
+  document.getElementById(viewId(scope, 'activity-detail')).innerHTML = `
     <div class="detail-top"><div><p class="eyebrow">${esc(sportLabel(activity).toUpperCase())} · GARMIN FIT</p><h3>${esc(localDate(activity.local_date))}</h3><span class="detail-date">${esc(activity.start_local?.slice(11, 16) || '')} · ${esc(activity.sub_sport || 'Garmin')} ${planDisplay ? `· ${planDisplay}` : ''}</span></div><div class="detail-actions">${actions}</div></div>
     <div class="evaluation"><span class="evaluation-label">${esc(evaluation.label)}</span><div class="evaluation-text">${evaluation.text}</div></div>
     <div class="metric-grid">${summaryMetrics.map(([label, value, unit]) => `<div class="metric-card"><span>${esc(label)}</span><strong>${esc(value)}<small>${esc(unit)}</small></strong></div>`).join('')}</div>
-    <div class="subsection-heading"><div><h4>FIT-rekordok időbeli alakulása</h4><p>${fmt(detail.records.length, 0)} rekord · válassz mutatót a részletes görbéhez</p></div><label class="select-label"><span class="sr-only">Grafikonmutató</span><select id="metric-select">${availableMetrics.map(([key, config]) => `<option value="${esc(key)}">${esc(config.label)} · ${esc(config.unit)}</option>`).join('')}</select></label></div>
-    <div id="metric-chart" class="metric-chart"></div>
+    <div class="subsection-heading"><div><h4>FIT-rekordok időbeli alakulása</h4><p>${fmt(detail.records.length, 0)} rekord · válassz mutatót a részletes görbéhez</p></div><label class="select-label"><span class="sr-only">Grafikonmutató</span><select id="${viewId(scope, 'metric-select')}">${availableMetrics.map(([key, config]) => `<option value="${esc(key)}">${esc(config.label)} · ${esc(config.unit)}</option>`).join('')}</select></label></div>
+    <div id="${viewId(scope, 'metric-chart')}" class="metric-chart"></div>
     ${laps.length ? `<div class="subsection-heading"><div><h4>Körök</h4><p>FIT körüzenetek · ${laps.length} szakasz</p></div></div><div class="lap-table-wrap"><table class="lap-table"><thead><tr><th>KÖR</th><th>TÁV</th><th>IDŐ</th><th>TEMPÓ</th><th>ÁTL. PULZUS</th><th>MAX PULZUS</th></tr></thead><tbody>${laps.map(lap => `<tr><td>${esc(lap.lap_no)}</td><td>${fmt(number(lap.distance_m) / 1000, 2)} km</td><td>${duration(number(lap.duration_s) / 60)}</td><td>${formatPace(number(lap.avg_speed_m_s) > 0 ? 1000 / number(lap.avg_speed_m_s) / 60 : null)}/km</td><td>${fmt(lap.avg_hr_bpm, 0)} bpm</td><td>${fmt(lap.max_hr_bpm, 0)} bpm</td></tr>`).join('')}</tbody></table></div>` : ''}
-    <div class="route-panel"><div class="subsection-heading"><div><h4>Útvonal</h4><p class="route-meta">A térkép a FIT GPS-pontjaiból készült GPX útvonalat mutatja.</p></div></div>${routeAvailable ? '<div id="route-map" class="route-map" aria-label="Az edzés útvonala térképen"></div><div class="route-legend"><span><i></i>rajt</span><span><i class="end"></i>cél</span></div>' : '<div class="no-route"><strong>Ehhez az edzéshez nincs GPS-útvonal</strong><span>A FIT-fájl nem tartalmaz használható GPS-pontokat. Ez beltéri vagy futópadon rögzített edzésnél megszokott.</span></div>'}</div>
+    <div class="route-panel"><div class="subsection-heading"><div><h4>Útvonal</h4><p class="route-meta">A térkép a FIT GPS-pontjaiból készült GPX útvonalat mutatja.</p></div></div>${routeAvailable ? `<div id="${viewId(scope, 'route-map')}" class="route-map" aria-label="Az edzés útvonala térképen"></div><div class="route-legend"><span><i></i>rajt</span><span><i class="end"></i>cél</span></div>` : '<div class="no-route"><strong>Ehhez az edzéshez nincs GPS-útvonal</strong><span>A FIT-fájl nem tartalmaz használható GPS-pontokat. Ez beltéri vagy futópadon rögzített edzésnél megszokott.</span></div>'}</div>
     <details class="raw-details"><summary>Rekordmezők és minták (${fmt(detail.records.length, 0)} sor) · a teljes adatsor CSV-ben letölthető</summary><div class="record-table-wrap"><table class="record-table"><thead><tr><th>IDŐ</th><th>ELTELT</th><th>TÁV</th><th>SEBESSÉG</th><th>PULZUS</th><th>KADENCIA · FIT</th><th>MAGASSÁG</th><th>TELJESÍTMÉNY</th><th>HŐMÉRSÉKLET</th><th>LÉGZÉS</th><th>OSZCILLÁCIÓ</th><th>TALAJÉRINTÉS</th><th>VERTIKÁLIS ARÁNY</th><th>LÉPÉSHOSSZ</th><th>GPS</th></tr></thead><tbody>${detail.records.slice(0, 80).map(record => `<tr><td>${esc(record.timestamp || '—')}</td><td>${fmt(record.elapsed_s, 0)} s</td><td>${fmt(number(record.distance_m) / 1000, 2)} km</td><td>${record.speed_m_s ? `${fmt(number(record.speed_m_s) * 3.6, 1)} km/h` : '—'}</td><td>${fmt(record.heart_rate_bpm, 0)}</td><td>${fmt(record.cadence_spm, 0)}</td><td>${fmt(record.altitude_m, 1)}</td><td>${fmt(record.power_w, 0)}</td><td>${fmt(record.temperature_c, 1)}</td><td>${fmt(record.respiration_rate_bpm, 0)}</td><td>${fmt(record.vertical_oscillation_mm, 1)}</td><td>${fmt(record.ground_contact_time_ms, 1)}</td><td>${fmt(record.vertical_ratio_pct, 1)}</td><td>${fmt(record.step_length_mm, 0)}</td><td>${record.latitude && record.longitude ? `${fmt(record.latitude, 5)}, ${fmt(record.longitude, 5)}` : '—'}</td></tr>`).join('')}</tbody></table></div>${detail.records.length > 80 ? '<p class="table-note">A táblázat az első 80 rekordot mutatja; a „Rekordok CSV” gomb a teljes adatsort menti.</p>' : ''}</details>
     ${activity.fit_errors ? `<p class="fit-warning">FIT dekódolási jelzés: ${esc(activity.fit_errors)}</p>` : ''}`;
 
-  const metricSelect = document.getElementById('metric-select');
+  const metricSelect = document.getElementById(viewId(scope, 'metric-select'));
   if (metricSelect) {
-    metricSelect.addEventListener('change', () => drawMetricChart(detail.records, metricSelect.value));
-    drawMetricChart(detail.records, metricSelect.value);
+    metricSelect.addEventListener('change', () => drawMetricChart(detail.records, metricSelect.value, scope));
+    drawMetricChart(detail.records, metricSelect.value, scope);
   } else {
-    document.getElementById('metric-chart').innerHTML = '<div class="no-metrics">Ehhez az aktivitáshoz nincs idősoros rekord.</div>';
+    document.getElementById(viewId(scope, 'metric-chart')).innerHTML = '<div class="no-metrics">Ehhez az aktivitáshoz nincs idősoros rekord.</div>';
   }
-  document.getElementById('export-csv')?.addEventListener('click', () => downloadRecordsCsv(activity, detail.records));
-  if (routeAvailable) renderMap(activity.activity_id);
+  document.getElementById(viewId(scope, 'export-csv'))?.addEventListener('click', () => downloadRecordsCsv(activity, detail.records));
+  if (routeAvailable) renderMap(activity.activity_id, scope);
 }
 
-function drawMetricChart(records, key) {
-  const container = document.getElementById('metric-chart');
+function drawMetricChart(records, key, scope = 'training') {
+  const container = document.getElementById(viewId(scope, 'metric-chart'));
   const config = METRICS[key];
   const pts = records.map((row, index) => {
     const raw = config.value ? config.value(row) : number(row[key]);
@@ -391,11 +432,12 @@ function drawMetricChart(records, key) {
   container.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(config.label)} idősor"><defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#c8ed76" stop-opacity=".19"/><stop offset="100%" stop-color="#c8ed76" stop-opacity="0"/></linearGradient></defs>${grid.join('')}<path d="${path} L${(width - right).toFixed(1)},${(height - bottom).toFixed(1)} L${left},${(height - bottom).toFixed(1)} Z" class="chart-area"/><path d="${path}" class="chart-line"/>${points}<text x="${width - right}" y="${height - 5}" text-anchor="end" class="chart-axis-label">${esc(xlabel)}</text><text x="${width - right}" y="${top + 8}" text-anchor="end" class="chart-axis-label">${esc(config.unit)}</text></svg>`;
 }
 
-function renderMap(activityId) {
-  const element = document.getElementById('route-map');
+function renderMap(activityId, scope = 'training') {
+  const state = viewState(scope);
+  const element = document.getElementById(viewId(scope, 'route-map'));
   if (!element || !window.L) return;
-  if (app.fullscreenListener) document.removeEventListener('fullscreenchange', app.fullscreenListener);
-  if (app.map) { app.map.remove(); app.map = null; }
+  if (state.fullscreenListener) document.removeEventListener('fullscreenchange', state.fullscreenListener);
+  if (state.map) { state.map.remove(); state.map = null; }
   const map = L.map(element, { zoomControl: true, scrollWheelZoom: true });
   const bases = Object.fromEntries(Object.entries(BASE_LAYERS).map(([name, factory]) => [name, factory()]));
   const overlays = Object.fromEntries(Object.entries(OVERLAY_LAYERS).map(([name, factory]) => [name, factory()]));
@@ -423,7 +465,7 @@ function renderMap(activityId) {
     return container;
   };
   fullscreenControl.addTo(map);
-  app.fullscreenListener = () => {
+  state.fullscreenListener = () => {
     const button = element.querySelector('.route-fullscreen-control button');
     const active = document.fullscreenElement === element;
     if (button) {
@@ -433,21 +475,21 @@ function renderMap(activityId) {
     }
     window.setTimeout(() => map.invalidateSize(), 120);
   };
-  document.addEventListener('fullscreenchange', app.fullscreenListener);
-  app.map = map;
+  document.addEventListener('fullscreenchange', state.fullscreenListener);
+  state.map = map;
   fetch(`./gpx/${encodeURIComponent(activityId)}.gpx`, { cache: 'no-store' }).then(response => {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     return response.text();
   }).then(xmlText => {
-    if (app.selectedId !== String(activityId)) return;
+    if (state.selectedId !== String(activityId)) return;
     const xml = new DOMParser().parseFromString(xmlText, 'application/xml');
     if (xml.querySelector('parsererror')) throw new Error('Hibás GPX XML');
     const points = Array.from(xml.getElementsByTagNameNS('*', 'trkpt')).map(node => [Number(node.getAttribute('lat')), Number(node.getAttribute('lon'))]).filter(([lat, lon]) => Number.isFinite(lat) && Number.isFinite(lon));
     if (!points.length) throw new Error('Nincs megjeleníthető GPS-pont');
-    app.routeLayer = L.polyline(points, { color: '#e34235', weight: 5, opacity: .96, lineCap: 'round', lineJoin: 'round' }).addTo(map);
+    state.routeLayer = L.polyline(points, { color: '#e34235', weight: 5, opacity: .96, lineCap: 'round', lineJoin: 'round' }).addTo(map);
     L.circleMarker(points[0], { radius: 6, color: '#fff', weight: 2, fillColor: '#38a273', fillOpacity: 1 }).bindTooltip('Rajt').addTo(map);
     L.circleMarker(points.at(-1), { radius: 6, color: '#fff', weight: 2, fillColor: '#d06d60', fillOpacity: 1 }).bindTooltip('Cél').addTo(map);
-    map.fitBounds(app.routeLayer.getBounds(), { padding: [22, 22] });
+    map.fitBounds(state.routeLayer.getBounds(), { padding: [22, 22] });
     window.setTimeout(() => map.invalidateSize(), 120);
   }).catch(error => {
     element.innerHTML = `<div class="no-route">Útvonalbetöltési hiba: ${esc(error.message)}</div>`;
